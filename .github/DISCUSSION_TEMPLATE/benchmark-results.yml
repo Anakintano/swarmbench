@@ -1,0 +1,146 @@
+# GitHub Discussion category form for category slug: benchmark-results
+# Create a Discussion category named "Benchmark Results" (slug: benchmark-results) and ensure labels exist.
+title: "[Results]: "
+labels: ["benchmark", "results"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share reproducible empirical `1-agent vs N-agent` run results from `vitronium/swarmbench`.
+        **Empirical runs only:** do not post `provenance: "synthetic"` demo outputs (`data/demo/synthetic-suite.json`) as benchmark findings.
+        Keep all attempted trials intact (including failures, conflicts, semantic breaks, and timeouts) and retain `underpowered` warnings whenever `N < 20` tasks or discordant pairs `< 10`.
+
+  - type: input
+    id: suite_summary
+    attributes:
+      label: Suite ID and Sample Size
+      description: "Suite ID, task count (`N`), unique `repoId` cluster count, `trialsPerTask`, and challenge week (if applicable)."
+      placeholder: "week1-disjoint-vs-hotspot | N=12 tasks | 2 repos | trialsPerTask=3"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: coupling
+    attributes:
+      label: Coupling Tags Covered
+      description: "Select every coupling tag present in the reported suite."
+      multiple: true
+      options:
+        - "disjoint"
+        - "shared-interface"
+        - "hotspot"
+        - "refactor"
+        - "read-heavy-audit"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: fairness_mode
+    attributes:
+      label: Fairness Mode
+      description: "Must match `result.suite.fairnessMode`."
+      options:
+        - "budget-matched"
+        - "unconstrained"
+        - "oracle-decomposition"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: provenance
+    attributes:
+      label: Run Provenance
+      description: "Must match `result.provenance`. Synthetic datasets are excluded from empirical result submissions."
+      options:
+        - "local-run"
+        - "ci-verified"
+        - "imported"
+    validations:
+      required: true
+
+  - type: input
+    id: manifest_hash
+    attributes:
+      label: Reproducibility Manifest Hashes
+      description: "Exact 64-char lowercase hex `manifestHash` and `contentHash` from `result.json` or `manifest.json`."
+      placeholder: "manifestHash: <64-hex> | contentHash: <64-hex>"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: cost_completeness
+    attributes:
+      label: Cost Completeness (`costProvenance`)
+      description: "Report exact billing completeness. Unlisted models must stay `costUsd: null` with `costProvenance: \"unknown\"` (never `$0`)."
+      options:
+        - "complete-reported (all trials have billing-reported costProvenance: reported)"
+        - "complete-estimated (all trials have costProvenance: reported or estimated)"
+        - "partial-unknown (some trials have costUsd: null / costProvenance: unknown)"
+        - "all-unknown (costUsd: null on all trials; token multiplier reported instead)"
+    validations:
+      required: true
+
+  - type: input
+    id: pricing_digest
+    attributes:
+      label: Pricing Table Reference
+      description: "`pricingAsOf` date and `pricingSha256` from `manifest.json`, or note if client-reported/unknown."
+      placeholder: "pricingAsOf: 2026-12-19 | pricingSha256: <64-hex> (or custom override)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: configs_and_env
+    attributes:
+      label: Configurations, CLI Versions, and Environment
+      description: "List every config (`id`, `strategy`, `agentCount`, `adapter`, `usageParser`, `model`, CLI binary version), `seed`, `bootstrapIterations`, `node -v`, `git --version`, OS, any `crlfWarning`, and whether `--allow-command-adapter` was enabled."
+      placeholder: |
+        - single-agent: strategy=single, agentCount=1, adapter=command, usageParser=..., model=...
+        - multi-agent-2: strategy=parallel-worktrees, agentCount=2, adapter=command, usageParser=..., model=...
+        - seed: 20261219 | bootstrapIterations: 10000
+        - env: Node v24.x, Git 2.4x, OS: ..., crlfWarning: none
+    validations:
+      required: true
+
+  - type: textarea
+    id: contamination_disclosure
+    attributes:
+      label: Contamination and Selection Disclosure
+      description: "State task `baseCommit` dates vs model cutoffs, whether repos are public or private, any overlap with existing benchmarks, whether prompts/tasks were tuned after seeing scores, and confirm no runs were dropped."
+    validations:
+      required: true
+
+  - type: textarea
+    id: markdown_report
+    attributes:
+      label: Generated Report Table
+      description: "Paste the output of `swarmbench report result.json --format markdown` or `swarmbench compare result.json --format markdown`. Keep Wilson 95% CIs, McNemar p-values, conflict rates, semantic breaks, and any `underpowered` warning intact."
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: failure_modes
+    attributes:
+      label: Notable Conflicts, Semantic Breaks, or Caveats (Optional)
+      description: "Summarize concrete `content`/`modify/delete`/`add/add` conflicts, `manifestLockfileOnly` noise, semantic breaks (clean git merge, failing verifier), or cache-miss spikes."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: integrity_checklist
+    attributes:
+      label: Provenance and Fair-Play Checklist
+      options:
+        - label: "All reported trials are empirical (`local-run`, `ci-verified`, or `imported`) with zero synthetic/fabricated records mixed in."
+          required: true
+        - label: "Every attempted trial is included (no cherry-picking or dropping failed, timed-out, or conflicted runs)."
+          required: true
+        - label: "Unknown pricing remains `costUsd: null` (`costProvenance: \"unknown\"`), never coerced to `$0`."
+          required: true
+        - label: "`manifestHash` and `contentHash` match the archived `result.json` passed through `swarmbench validate --kind result`."
+          required: true
+        - label: "No API keys, credentials, tokens, or unredacted private source code appear in this post."
+          required: true
+        - label: "Understood: submissions with `N < 20` tasks or discordant pairs `< 10` must retain `underpowered` caveats."
+          required: true

@@ -1,0 +1,153 @@
+# GitHub Discussion category form for category slug: task-proposal
+# Create a Discussion category named "Task Proposal" (slug: task-proposal) and ensure labels exist.
+title: "[Task Proposal]: "
+labels: ["task", "benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a reproducible YAML benchmark task for paired `1-agent vs N-agent` evaluation on real git worktrees.
+        Review [CONTRIBUTING.md](https://github.com/vitronium/swarmbench/blob/main/CONTRIBUTING.md) and templates under [`tasks/examples/`](https://github.com/vitronium/swarmbench/tree/main/tasks/examples) before submitting.
+
+        Once approved, open a PR adding `tasks/<task-id>.yaml` validated with:
+        `node packages/cli/dist/index.js validate tasks/<task-id>.yaml --kind task`
+
+  - type: input
+    id: task_id
+    attributes:
+      label: Proposed Task ID
+      description: "Must match `^[a-z0-9][a-z0-9._-]{1,63}$`."
+      placeholder: "shared-interface-cursor-pagination"
+    validations:
+      required: true
+
+  - type: input
+    id: repo_and_commit
+    attributes:
+      label: Repository, `repoId`, and Base Commit
+      description: "Public repository URL, cluster key (`repoId`), and exact 7-40 char hex `baseCommit` SHA."
+      placeholder: "https://github.com/org/repo | repoId: org-repo | baseCommit: 0123456789abcdef"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: upstream_license
+    attributes:
+      label: Upstream Source License
+      description: "Tasks committed under `tasks/` must come from an Apache-2.0/MIT-compatible source or be an original fixture."
+      options:
+        - "Apache-2.0"
+        - "MIT"
+        - "BSD-2-Clause"
+        - "BSD-3-Clause"
+        - "ISC"
+        - "Original fixture written for swarmbench (Apache-2.0)"
+        - "Other OSI-approved license (specify in notes)"
+        - "Private / incompatible license (discussion only, do not PR to tasks/)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: coupling
+    attributes:
+      label: Coupling Tag
+      description: "Primary structural coupling mode tested by this task."
+      options:
+        - "disjoint"
+        - "shared-interface"
+        - "hotspot"
+        - "refactor"
+        - "read-heavy-audit"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: fairness_mode
+    attributes:
+      label: Intended Fairness Mode
+      description: "Declare whether subtask splits are supplied (`oracle-decomposition`) or withheld (`budget-matched` / `unconstrained`)."
+      options:
+        - "budget-matched"
+        - "unconstrained"
+        - "oracle-decomposition"
+    validations:
+      required: true
+
+  - type: input
+    id: language_difficulty
+    attributes:
+      label: Language, Difficulty, and Expected Touched Files
+      description: "Primary language, difficulty (`easy` | `medium` | `hard`), and approximate `expectedTouchFiles`."
+      placeholder: "typescript | medium | expectedTouchFiles: 4"
+    validations:
+      required: true
+
+  - type: textarea
+    id: verifier
+    attributes:
+      label: Deterministic Verifier Spec
+      description: "Exact executable `command`, explicit `args` array (no shell strings), `timeoutSec`, `expectedExitCode`, and `envAllowlist` (prefer `[]`)."
+      render: yaml
+      placeholder: |
+        verifier:
+          command: "npm"
+          args: ["test", "--", "--run"]
+          timeoutSec: 180
+          envAllowlist: []
+          expectedExitCode: 0
+    validations:
+      required: true
+
+  - type: textarea
+    id: hypothesis_and_coupling_rationale
+    attributes:
+      label: Hypothesis and Coupling Justification
+      description: "Explain why this task belongs in the selected coupling slice and what failure mode or speedup it tests (for example, semantic break after clean git merge vs text conflict)."
+    validations:
+      required: true
+
+  - type: textarea
+    id: oracle_and_subtasks
+    attributes:
+      label: Subtask Hints and Anti-Leakage Check
+      description: "Note whether optional `subtasks` are provided (used only under `oracle-decomposition`) and confirm the task `prompt` does not leak hidden test expectations, patch hunks, or commit solutions."
+    validations:
+      required: true
+
+  - type: textarea
+    id: contamination_disclosure
+    attributes:
+      label: Contamination Disclosure
+      description: "State `baseCommit` date, whether the solution comes from a public PR/commit/issue likely present in model training data, and any overlap with public suites (SWE-bench, CooperBench, etc.)."
+    validations:
+      required: true
+
+  - type: textarea
+    id: preliminary_run
+    attributes:
+      label: Preliminary Smoke Run (Optional)
+      description: "If you already ran this task locally, record `provenance` (`local-run` | `ci-verified` | `imported`), `manifestHash` (64-char hex), and cost completeness (`reported` | `estimated` | `unknown` — never `$0` for unlisted models)."
+      placeholder: |
+        provenance: local-run
+        manifestHash: <64-char hex or not run yet>
+        costCompleteness: unknown (costUsd: null)
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: quality_checklist
+    attributes:
+      label: Task Quality Checklist
+      options:
+        - label: "Uses a deterministic verifier (no LLM-as-a-judge primary outcome)."
+          required: true
+        - label: "Contains no oracle leakage in `prompt` or non-oracle `subtasks`."
+          required: true
+        - label: "Does not require secrets, unpinned network access, or `shell: true`."
+          required: true
+        - label: "Upstream license is Apache-2.0/MIT-compatible (or private/discussion-only is explicitly marked above)."
+          required: true
+        - label: "Checked for LF line endings / `core.autocrlf=false` behavior if testing on Windows."
+          required: true
+        - label: "Includes contamination disclosure and does not submit fabricated/synthetic results as empirical data."
+          required: true

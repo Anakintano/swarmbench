@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>swarmbench — Weekly Growth &amp; Conversion Dashboard</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg-canvas: #f6f8fa;
+        --bg-paper: #ffffff;
+        --bg-subtle: #f0f3f6;
+        --bg-inset: #e8edf2;
+        --border-subtle: #e1e6ec;
+        --border-default: #c8d1da;
+        --border-strong: #8c97a4;
+        --ink-primary: #111418;
+        --ink-secondary: #3d4752;
+        --ink-muted: #57606a;
+        --ink-link: #0b5394;
+        --pass: #145c39;
+        --pass-soft: #e6f2ec;
+        --fail: #9e2329;
+        --fail-soft: #f9e8e9;
+        --warn-bg: #fdf6e4;
+        --warn-border: #c9922b;
+        --warn-ink: #7a4500;
+        --series-a: #0d6166;
+        --series-b: #2f5597;
+        --series-c: #8a3f12;
+        --font-sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-mono: "IBM Plex Mono", "JetBrains Mono", Consolas, ui-monospace, monospace;
+      }
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --bg-canvas: #0c0f13;
+        --bg-paper: #11151a;
+        --bg-subtle: #171c23;
+        --bg-inset: #1f262f;
+        --border-subtle: #212832;
+        --border-default: #303945;
+        --border-strong: #5c6877;
+        --ink-primary: #e6edf3;
+        --ink-secondary: #b1bac4;
+        --ink-muted: #8b949e;
+        --ink-link: #79b8ff;
+        --pass: #5ec28b;
+        --pass-soft: #13281d;
+        --fail: #f07a7e;
+        --fail-soft: #2c1518;
+        --warn-bg: #261e10;
+        --warn-border: #87631d;
+        --warn-ink: #f2c66d;
+        --series-a: #5cc9c4;
+        --series-b: #7ba4e0;
+        --series-c: #eb9b63;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 1.5;
+        background: var(--bg-canvas);
+        color: var(--ink-primary);
+      }
+      .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums lining-nums; }
+      header {
+        position: sticky; top: 0; z-index: 10;
+        height: 52px;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 24px;
+        background: var(--bg-paper);
+        border-bottom: 1px solid var(--border-default);
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-weight: 600; font-size: 14px; }
+      .tag { font-family: var(--font-mono); font-size: 11px; padding: 2px 6px; border: 1px solid var(--border-default); border-radius: 2px; background: var(--bg-subtle); color: var(--ink-muted); }
+      .notice {
+        background: var(--warn-bg);
+        border-bottom: 1px solid var(--warn-border);
+        color: var(--warn-ink);
+        padding: 10px 24px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+      }
+      main { max-width: 1240px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; }
+      .header-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+      h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+      h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+      p.sub { margin: 4px 0 0; color: var(--ink-muted); font-size: 13px; max-width: 72ch; }
+      .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      button, label.btn {
+        font-family: var(--font-sans); font-size: 12.5px; font-weight: 500;
+        padding: 6px 12px; border-radius: 4px;
+        border: 1px solid var(--border-default);
+        background: var(--bg-paper); color: var(--ink-primary);
+        cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      }
+      button:hover, label.btn:hover { background: var(--bg-subtle); }
+      button.primary { background: var(--ink-primary); color: var(--bg-paper); border-color: var(--ink-primary); }
+      button.danger { color: var(--fail); }
+      .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+      .card { background: var(--bg-paper); border: 1px solid var(--border-default); border-radius: 4px; padding: 16px; }
+      .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+      .kpi-value { font-family: var(--font-mono); font-size: 24px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+      .kpi-meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); margin-top: 4px; }
+      .two-col { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+      @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+      .gate-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+      .gate-item {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: 3px; background: var(--bg-subtle);
+      }
+      .gate-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; }
+      .pill { font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 2px; border: 1px solid var(--border-default); }
+      .pill.pass { background: var(--pass-soft); color: var(--pass); border-color: var(--pass); }
+      .pill.hold { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
+      .table-wrap { overflow-x: auto; border: 1px solid var(--border-default); border-radius: 4px; background: var(--bg-paper); }
+      table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+      th, td { padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); text-align: right; white-space: nowrap; }
+      th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+      th { background: var(--bg-subtle); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink-muted); }
+      td input {
+        width: 78px; padding: 3px 6px; text-align: right;
+        font-family: var(--font-mono); font-size: 12px;
+        border: 1px solid var(--border-default); border-radius: 2px;
+        background: var(--bg-paper); color: var(--ink-primary);
+      }
+      td input.text-in { width: 104px; text-align: left; }
+      td input.note-in { width: 160px; text-align: left; }
+      .empty { padding: 28px; text-align: center; color: var(--ink-muted); font-size: 13px; }
+      .funnel-row { display: grid; grid-template-columns: 190px 1fr 78px; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .funnel-bar-bg { height: 18px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 2px; overflow: hidden; }
+      .funnel-bar { height: 100%; background: var(--series-a); }
+      svg.chart { width: 100%; height: 220px; display: block; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="8" height="8" stroke="currentColor" stroke-width="2" />
+          <rect x="14" y="2" width="8" height="8" stroke="currentColor" stroke-width="2" />
+          <rect x="2" y="14" width="8" height="8" stroke="currentColor" stroke-width="2" />
+          <rect x="14" y="14" width="8" height="8" fill="#0d6166" stroke="#0d6166" stroke-width="2" />
+        </svg>
+        <span>swarmbench</span>
+        <span class="tag">growth-tracker</span>
+      </div>
+      <div class="actions">
+        <button id="themeBtn" type="button">Toggle Theme</button>
+      </div>
+    </header>
+    <div class="notice">
+      LOCAL TEMPLATE &mdash; ZERO FABRICATED METRICS. Enter verified weekly snapshots from GitHub Traffic API, Insights, Discussions, and npm stats. Data stays in your browser localStorage.
+    </div>
+    <main>
+      <div class="header-row">
+        <div>
+          <h1>Weekly Growth &amp; Conversion Dashboard</h1>
+          <p class="sub">
+            North-star: weekly repeat benchmark runs and real-repo result submissions. Stars are tracked as a trailing discovery metric only.
+            Leave offline/unmeasurable metrics blank rather than guessing.
+          </p>
+        </div>
+        <div class="actions">
+          <button class="primary" id="addWeekBtn" type="button">Add Week Row</button>
+          <label class="btn" for="csvInput">Import CSV</label>
+          <input class="sr-only" id="csvInput" type="file" accept=".csv,text/csv" />
+          <button id="exportCsvBtn" type="button">Export CSV</button>
+          <button class="danger" id="clearBtn" type="button">Clear Local Data</button>
+        </div>
+      </div>
+
+      <section class="grid-kpi" id="kpiGrid"></section>
+
+      <section class="two-col">
+        <div class="card">
+          <h2>Conversion Funnel (Latest Snapshot)</h2>
+          <div id="funnelBox"></div>
+        </div>
+        <div class="card">
+          <h2>Weekly Trend (Unique Visitors vs. Repeat Runs / PRs)</h2>
+          <svg class="chart" id="trendSvg" viewBox="0 0 520 220" role="img" aria-label="Weekly trend chart"></svg>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="header-row" style="margin-bottom: 10px;">
+          <h2 style="margin: 0;">Paid-Test Go / No-Go Retention Gate</h2>
+          <span class="pill hold" id="gateStatus">HOLD: $0 AD SPEND</span>
+        </div>
+        <ul class="gate-list" id="gateList"></ul>
+      </section>
+
+      <section>
+        <h2>Weekly Snapshots (Editable)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Week Start</th>
+                <th>Channel Note</th>
+                <th>Unique Visitors</th>
+                <th>Repo Views</th>
+                <th>Pages Visits</th>
+                <th>Unique Clones</th>
+                <th>npm Downloads</th>
+                <th>First Runs</th>
+                <th>Repeat Runs</th>
+                <th>Result / Task PRs</th>
+                <th>Contributors</th>
+                <th>Stars (Net)</th>
+                <th>Clone/Visit</th>
+                <th>PR/Clone</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="rowsBody"></tbody>
+          </table>
+          <div class="empty" id="emptyMsg">No weekly snapshots entered yet. Click <strong>Add Week Row</strong> or import a CSV matching the header columns above.</div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const STORE_KEY = "swarmbench-growth-v1";
+      const GATE_KEY = "swarmbench-growth-gates-v1";
+      const THEME_KEY = "swarmbench-growth-theme";
+
+      const GATES = [
+        { id: "empirical", label: "At least one real non-synthetic empirical benchmark run (ci-verified or local-run) published" },
+        { id: "pages", label: "GitHub Pages live dashboard and social preview verified with zero broken cards" },
+        { id: "install", label: "Low-friction install path live (published npm package or verified quickstart)" },
+        { id: "organic", label: "Organic launch completed (Show HN / Reddit / X) with qualitative feedback logged" },
+        { id: "retention", label: "Confirmed repeat benchmark runs or external task/result PRs from unaffiliated developers" },
+      ];
+
+      const CSV_COLS = [
+        "weekStart",
+        "channelNote",
+        "uniqueVisitors",
+        "repoViews",
+        "pagesVisits",
+        "uniqueClones",
+        "npmDownloads",
+        "firstRuns",
+        "repeatRuns",
+        "resultOrTaskPrs",
+        "contributors",
+        "starsNet",
+      ];
+
+      function readJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      let rows = readJson(STORE_KEY, []);
+      let gates = readJson(GATE_KEY, {});
+
+      function save() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(rows)); } catch {}
+        try { localStorage.setItem(GATE_KEY, JSON.stringify(gates)); } catch {}
+      }
+
+      function num(v, allowNegative = false) {
+        if (v === "" || v === null || v === undefined) return null;
+        const n = Number(v);
+        if (!Number.isFinite(n)) return null;
+        return allowNegative || n >= 0 ? n : null;
+      }
+
+      function fmtInt(v) {
+        return v === null || v === undefined ? "N/A" : Math.round(v).toLocaleString("en-US");
+      }
+
+      function fmtRatio(a, b) {
+        if (a === null || b === null || b <= 0) return "N/A";
+        return `${((a / b) * 100).toFixed(1)}%`;
+      }
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderGates() {
+        const list = document.getElementById("gateList");
+        const passed = GATES.filter((g) => Boolean(gates[g.id])).length;
+        const badge = document.getElementById("gateStatus");
+        if (passed === GATES.length) {
+          badge.className = "pill pass";
+          badge.textContent = "GATES MET: ELIGIBLE FOR OWNER-APPROVED TEST";
+        } else {
+          badge.className = "pill hold";
+          badge.textContent = `HOLD: $0 AD SPEND (${passed}/${GATES.length} GATES)`;
+        }
+        list.innerHTML = GATES.map((g) => {
+          const checked = Boolean(gates[g.id]);
+          return `<li class="gate-item">
+            <label><input type="checkbox" data-gate="${esc(g.id)}" ${checked ? "checked" : ""} /><span>${esc(g.label)}</span></label>
+            <span class="pill ${checked ? "pass" : "hold"}">${checked ? "MET" : "OPEN"}</span>
+          </li>`;
+        }).join("");
+        list.querySelectorAll("input[data-gate]").forEach((el) => {
+          el.addEventListener("change", (e) => {
+            gates[e.target.dataset.gate] = e.target.checked;
+            save();
+            renderGates();
+          });
+        });
+      }
+
+      function renderKpis() {
+        const latest = rows.length ? rows[rows.length - 1] : null;
+        const prev = rows.length > 1 ? rows[rows.length - 2] : null;
+        const delta = (key) => {
+          if (!latest || !prev) return "No prior week";
+          const allowNeg = key === "starsNet";
+          const a = num(latest[key], allowNeg), b = num(prev[key], allowNeg);
+          if (a === null || b === null) return "Incomplete";
+          const d = a - b;
+          return `${d > 0 ? "+" : d < 0 ? "\u2212" : ""}${Math.abs(d)} WoW`;
+        };
+        const items = [
+          { label: "Unique Visitors", val: latest ? fmtInt(num(latest.uniqueVisitors)) : "N/A", meta: delta("uniqueVisitors") },
+          { label: "Unique Clones", val: latest ? fmtInt(num(latest.uniqueClones)) : "N/A", meta: latest ? `Clone/visit ${fmtRatio(num(latest.uniqueClones), num(latest.uniqueVisitors))}` : "Awaiting data" },
+          { label: "Repeat Runs (NS)", val: latest ? fmtInt(num(latest.repeatRuns)) : "N/A", meta: delta("repeatRuns") },
+          { label: "Result / Task PRs", val: latest ? fmtInt(num(latest.resultOrTaskPrs)) : "N/A", meta: delta("resultOrTaskPrs") },
+          { label: "Contributors", val: latest ? fmtInt(num(latest.contributors)) : "N/A", meta: delta("contributors") },
+          { label: "Stars (Net Trailing)", val: latest ? fmtInt(num(latest.starsNet, true)) : "N/A", meta: delta("starsNet") },
+        ];
+        document.getElementById("kpiGrid").innerHTML = items.map((i) => `
+          <div class="card">
+            <div class="kpi-label">${esc(i.label)}</div>
+            <div class="kpi-value">${esc(i.val)}</div>
+            <div class="kpi-meta">${esc(i.meta)}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderFunnel() {
+        const box = document.getElementById("funnelBox");
+        if (!rows.length) {
+          box.innerHTML = `<div class="empty" style="padding:18px 0;">Enter at least one week snapshot to render funnel conversion ratios.</div>`;
+          return;
+        }
+        const latest = rows[rows.length - 1];
+        const steps = [
+          { label: "Unique Visitors", val: num(latest.uniqueVisitors) },
+          { label: "Pages Visits", val: num(latest.pagesVisits) },
+          { label: "Unique Clones", val: num(latest.uniqueClones) },
+          { label: "First Runs (self-rep.)", val: num(latest.firstRuns) },
+          { label: "Repeat Runs (NS)", val: num(latest.repeatRuns) },
+          { label: "Result / Task PRs", val: num(latest.resultOrTaskPrs) },
+        ];
+        const maxVal = Math.max(1, ...steps.map((s) => s.val ?? 0));
+        box.innerHTML = steps.map((s) => {
+          const pct = s.val === null ? 0 : Math.min(100, (s.val / maxVal) * 100);
+          return `<div class="funnel-row">
+            <span style="font-size:12.5px;color:var(--ink-secondary);">${esc(s.label)}</span>
+            <div class="funnel-bar-bg"><div class="funnel-bar" style="width:${pct.toFixed(1)}%;"></div></div>
+            <span class="mono" style="text-align:right;font-size:12px;">${esc(fmtInt(s.val))}</span>
+          </div>`;
+        }).join("");
+      }
+
+      function renderTrend() {
+        const svg = document.getElementById("trendSvg");
+        if (rows.length < 2) {
+          svg.innerHTML = `<text x="260" y="114" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="var(--ink-muted)">Add at least 2 weekly snapshots to plot trends.</text>`;
+          return;
+        }
+        const pL = 44, pR = 20, pT = 18, pB = 34, W = 520, H = 220;
+        const pW = W - pL - pR, pH = H - pT - pB;
+        const vis = rows.map((r) => num(r.uniqueVisitors));
+        const rep = rows.map((r) => (num(r.repeatRuns) ?? 0) + (num(r.resultOrTaskPrs) ?? 0));
+        const maxY = Math.max(1, ...vis.map((v) => v ?? 0), ...rep);
+        const sx = (i) => pL + (i / (rows.length - 1)) * pW;
+        const sy = (v) => pT + pH - (v / maxY) * pH;
+        const visPath = vis.map((v, i) => (v === null ? "" : `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`)).filter(Boolean).join(" ");
+        const repPath = rep.map((v, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+        const yTicks = [0, 0.5, 1].map((t) => {
+          const val = Math.round(maxY * t);
+          return `<line x1="${pL}" y1="${sy(val)}" x2="${W - pR}" y2="${sy(val)}" stroke="var(--border-subtle)" stroke-width="1"/>
+            <text x="${pL - 6}" y="${sy(val) + 4}" text-anchor="end" font-family="Consolas, monospace" font-size="10.5" fill="var(--ink-muted)">${val}</text>`;
+        }).join("");
+        const xTicks = rows.map((r, i) => `<text x="${sx(i)}" y="${H - 12}" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="var(--ink-muted)">${esc((r.weekStart || `W${i + 1}`).slice(5))}</text>`).join("");
+        svg.innerHTML = `${yTicks}${xTicks}
+          <path d="${visPath}" fill="none" stroke="var(--series-b)" stroke-width="2"/>
+          <path d="${repPath}" fill="none" stroke="var(--series-a)" stroke-width="2"/>
+          <rect x="${pL}" y="2" width="10" height="3" fill="var(--series-b)"/>
+          <text x="${pL + 14}" y="7" font-family="Consolas, monospace" font-size="10.5" fill="var(--ink-muted)">Visitors</text>
+          <rect x="${pL + 84}" y="2" width="10" height="3" fill="var(--series-a)"/>
+          <text x="${pL + 98}" y="7" font-family="Consolas, monospace" font-size="10.5" fill="var(--ink-muted)">Repeat Runs + PRs</text>`;
+      }
+
+      function renderTable() {
+        const body = document.getElementById("rowsBody");
+        const empty = document.getElementById("emptyMsg");
+        empty.style.display = rows.length ? "none" : "block";
+        body.innerHTML = rows.map((r, idx) => `<tr>
+          <td><input class="text-in" type="date" data-idx="${idx}" data-key="weekStart" value="${esc(r.weekStart || "")}" /></td>
+          <td><input class="note-in" type="text" data-idx="${idx}" data-key="channelNote" placeholder="e.g. Show HN" value="${esc(r.channelNote || "")}" /></td>
+          ${CSV_COLS.slice(2).map((k) => `<td><input type="number" ${k === "starsNet" ? "" : 'min="0" '}step="1" data-idx="${idx}" data-key="${k}" value="${r[k] === null || r[k] === undefined ? "" : esc(r[k])}" /></td>`).join("")}
+          <td class="mono">${esc(fmtRatio(num(r.uniqueClones), num(r.uniqueVisitors)))}</td>
+          <td class="mono">${esc(fmtRatio(num(r.resultOrTaskPrs), num(r.uniqueClones)))}</td>
+          <td><button type="button" class="danger" data-del="${idx}" style="padding:2px 8px;">Remove</button></td>
+        </tr>`).join("");
+        body.querySelectorAll("input").forEach((el) => {
+          el.addEventListener("change", (e) => {
+            const idx = Number(e.target.dataset.idx);
+            const key = e.target.dataset.key;
+            rows[idx][key] = key === "weekStart" || key === "channelNote" ? e.target.value : e.target.value === "" ? "" : Number(e.target.value);
+            save();
+            renderAll();
+          });
+        });
+        body.querySelectorAll("button[data-del]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            rows.splice(Number(e.target.dataset.del), 1);
+            save();
+            renderAll();
+          });
+        });
+      }
+
+      function renderAll() {
+        renderGates();
+        renderKpis();
+        renderFunnel();
+        renderTrend();
+        renderTable();
+      }
+
+      document.getElementById("addWeekBtn").addEventListener("click", () => {
+        const blank = Object.fromEntries(CSV_COLS.map((k) => [k, ""]));
+        blank.weekStart = new Date().toISOString().slice(0, 10);
+        rows.push(blank);
+        save();
+        renderAll();
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        rows = [];
+        gates = {};
+        save();
+        renderAll();
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const q = (v) => {
+          const s = String(v ?? "");
+          return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+        const lines = [CSV_COLS.join(","), ...rows.map((r) => CSV_COLS.map((k) => q(r[k])).join(","))];
+        const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "swarmbench-weekly-growth.csv";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      function parseCsvLine(line) {
+        const out = [];
+        let cur = "", inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (inQ) {
+            if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+            else if (ch === '"') inQ = false;
+            else cur += ch;
+          } else {
+            if (ch === '"') inQ = true;
+            else if (ch === ",") { out.push(cur); cur = ""; }
+            else cur += ch;
+          }
+        }
+        out.push(cur);
+        return out;
+      }
+
+      document.getElementById("csvInput").addEventListener("change", async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const text = (await f.text()).replace(/\r\n/g, "\n").trim();
+        const lines = text.split("\n").filter(Boolean);
+        if (lines.length < 2) return;
+        const header = parseCsvLine(lines[0]).map((h) => h.trim());
+        rows = lines.slice(1).map((ln) => {
+          const cols = parseCsvLine(ln);
+          const obj = Object.fromEntries(CSV_COLS.map((k) => [k, ""]));
+          header.forEach((h, i) => {
+            if (CSV_COLS.includes(h)) obj[h] = h === "weekStart" || h === "channelNote" ? (cols[i] ?? "") : (cols[i] === "" || cols[i] === undefined ? "" : Number(cols[i]));
+          });
+          return obj;
+        });
+        save();
+        renderAll();
+        e.target.value = "";
+      });
+
+      const root = document.documentElement;
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
+      } catch {}
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem(THEME_KEY, next); } catch {}
+      });
+
+      renderAll();
+    </script>
+  </body>
+</html>
