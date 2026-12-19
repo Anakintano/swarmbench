@@ -109,7 +109,12 @@ export function resolveSafePath(rootDir: string, targetPath: string): string {
   }
 
   const rootResolved = path.resolve(rootDir);
-  if (WINDOWS_DRIVE_PREFIX_RE.test(targetPath) && process.platform === "win32") {
+  if (WINDOWS_DRIVE_PREFIX_RE.test(targetPath)) {
+    if (process.platform !== "win32") {
+      throw new PathSecurityError(
+        `Windows drive-prefixed path rejected: '${targetPath}'`,
+      );
+    }
     const targetDrive = targetPath.slice(0, 2).toLowerCase();
     const rootDrive = rootResolved.slice(0, 2).toLowerCase();
     if (targetDrive !== rootDrive) {
@@ -119,7 +124,8 @@ export function resolveSafePath(rootDir: string, targetPath: string): string {
     }
   }
 
-  const resolved = path.resolve(rootResolved, targetPath);
+  const normalizedInput = process.platform === "win32" ? targetPath : targetPath.replace(/\\/g, "/");
+  const resolved = path.resolve(rootResolved, normalizedInput);
   if (!isInsideOrEqual(rootResolved, resolved)) {
     throw new PathSecurityError(`Path escapes allowed root '${rootDir}': '${targetPath}'`);
   }
