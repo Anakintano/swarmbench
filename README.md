@@ -29,6 +29,12 @@ Recent empirical studies find that multi-agent coding setups frequently trade co
 - **Small-N statistical rigor:** Computes Wilson 95% CIs, exact conditional and mid-p McNemar tests, Pratt Wilcoxon signed-rank tests, repo-cluster bootstrap intervals, and `pass@k` / `pass^k`, with explicit `underpowered` warnings whenever `N < 20` or discordant pairs `< 10`.
 - **Offline, verifiable artifacts:** Emits RFC 8785 canonicalized SHA-256 manifests (`manifestHash` and timestamp-independent `contentHash`), Draft 2020-12 JSON Schemas, self-contained HTML/Markdown reports, JUnit XML, SWE-bench JSONL, and OpenTelemetry `gen_ai.*` JSONL.
 
+## 30-Second Preview
+
+![swarmbench 30-second walkthrough on simulated demo data (seed 20261219), moving from CLI comparison to coupling-filtered leaderboard and merge-tree exit code 1 conflict drill-down](assets/social/swarmbench-demo.gif)
+
+*Silent 30-second preview showing the synthetic demo suite (`seed 20261219`, not empirical measurements). Full `1920×1080` MP4: [swarmbench-demo-30s.mp4](assets/social/swarmbench-demo-30s.mp4) · Subtitles: [swarmbench-demo.srt](assets/social/swarmbench-demo.srt) · Recording script: [growth/05-demo-video-script.md](growth/05-demo-video-script.md).*
+
 ## Quickstart
 
 Requirements: Node.js `>= 22.0.0`, Git `>= 2.38`.

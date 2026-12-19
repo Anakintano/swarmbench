@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:04,000
+Are multiple coding agents actually better than one?
+
+2
+00:00:04,000 --> 00:00:09,000
+Generate the simulated demo suite, render reports, and compare paired runs.
+
+3
+00:00:09,000 --> 00:00:15,000
+The dashboard flags synthetic data up front and scores every config against baseline.
+
+4
+00:00:15,000 --> 00:00:21,000
+Click hotspot. Two agents drop from sixty-four to thirty-three percent; single wins.
+
+5
+00:00:21,000 --> 00:00:26,000
+Open the task drawer to inspect the merge-tree exit code one conflict.
+
+6
+00:00:26,000 --> 00:00:30,000
+Hit Escape. Benchmark your own repo with swarmbench on GitHub.
