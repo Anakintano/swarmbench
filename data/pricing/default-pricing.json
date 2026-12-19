@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOf": "2026-12-19",
+  "source": "Bundled reference table — override with suite.pricingFile for exact contracted provider rates",
+  "currency": "USD",
+  "models": {
+    "fixture-model": {
+      "provider": "fixture",
+      "inputPer1MTokensUsd": 0,
+      "cacheReadPer1MTokensUsd": 0,
+      "cacheCreationPer1MTokensUsd": 0,
+      "outputPer1MTokensUsd": 0,
+      "reasoningPer1MTokensUsd": 0,
+      "notes": "Offline fixture placeholder (zero rates). Cost calculation is skipped for fixture runs so unknown fixture cost stays null (N/A)."
+    },
+    "synthetic-demo-model": {
+      "provider": "synthetic",
+      "inputPer1MTokensUsd": 3,
+      "cacheReadPer1MTokensUsd": 0.3,
+      "cacheCreationPer1MTokensUsd": 3.75,
+      "outputPer1MTokensUsd": 15,
+      "reasoningPer1MTokensUsd": null,
+      "notes": "Illustrative synthetic demo rates used solely by generateSyntheticSuite(). Supply verified provider rates via pricingFile for empirical runs."
+    }
+  },
+  "sha256": "8683e7de0700030a56ffec64e20ca597bc230ac6ffd5b8d7257c736c206aab1c"
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions
+    url: https://github.com/vitronium/swarmbench/discussions
+    about: Ask methodology questions, propose ideas, or discuss benchmark results.
+  - name: Security Policy
+    url: https://github.com/vitronium/swarmbench/security
+    about: Report security vulnerabilities privately via Private Vulnerability Reporting.

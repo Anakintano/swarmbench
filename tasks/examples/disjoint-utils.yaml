@@ -1,0 +1,62 @@
+# Template task specification. Replace `repoPath` and `baseCommit` with your target repository.
+# Schema: Draft 2020-12 (TaskSpecSchema v1.0.0), parsed strictly as YAML 1.2 core schema.
+schemaVersion: "1.0.0"
+id: "disjoint-utils"
+title: "Add byte formatting and duration parsing helpers"
+repoId: "node-fmt-kit"
+repoPath: "./repos/node-fmt-kit"
+baseCommit: "0000000000000000000000000000000000000000"
+coupling: "disjoint"
+difficulty: "easy"
+language: "typescript"
+prompt: |
+  Implement two independent utility modules and export them from the package barrel:
+  1. `src/format-bytes.ts`: export `formatBytes(bytes: number, decimals?: number): string`
+     using binary units (`B`, `KiB`, `MiB`, `GiB`, `TiB`), throwing `RangeError` for negative,
+     `NaN`, or non-finite values, and defaulting `decimals` to `1`.
+  2. `src/parse-duration.ts`: export `parseDuration(input: string): number` converting
+     strings like `"250ms"`, `"1.5s"`, `"3m"`, `"2h"`, and composite forms like `"1h 30m"`
+     into integer milliseconds, throwing `RangeError` on empty or malformed input.
+  Add unit tests in `tests/format-bytes.test.ts` and `tests/parse-duration.test.ts` covering
+  boundary values and error cases. Keep existing exports unchanged.
+# Optional hints used ONLY when fairnessMode is "oracle-decomposition".
+subtasks:
+  - id: "format-bytes"
+    title: "Implement formatBytes helper and unit tests"
+    prompt: |
+      Create `src/format-bytes.ts` exporting `formatBytes(bytes: number, decimals?: number): string`
+      with binary units (`B` through `TiB`), validation throwing `RangeError` on invalid inputs,
+      and add unit tests in `tests/format-bytes.test.ts`.
+    targetPaths:
+      - "src/format-bytes.ts"
+      - "tests/format-bytes.test.ts"
+    branchCheck:
+      command: "npx"
+      args: ["vitest", "run", "tests/format-bytes.test.ts"]
+      timeoutSec: 60
+      envAllowlist: []
+      expectedExitCode: 0
+  - id: "parse-duration"
+    title: "Implement parseDuration helper and unit tests"
+    prompt: |
+      Create `src/parse-duration.ts` exporting `parseDuration(input: string): number` supporting
+      `ms`, `s`, `m`, `h`, and whitespace-separated combinations, throwing `RangeError` on invalid
+      inputs, and add unit tests in `tests/parse-duration.test.ts`.
+    targetPaths:
+      - "src/parse-duration.ts"
+      - "tests/parse-duration.test.ts"
+    branchCheck:
+      command: "npx"
+      args: ["vitest", "run", "tests/parse-duration.test.ts"]
+      timeoutSec: 60
+      envAllowlist: []
+      expectedExitCode: 0
+verifier:
+  command: "npm"
+  args: ["test", "--", "--run"]
+  timeoutSec: 180
+  envAllowlist: []
+  expectedExitCode: 0
+metadata:
+  expectedTouchFiles: 4
+  description: "Template task. Replace repoPath and baseCommit with your target repository."

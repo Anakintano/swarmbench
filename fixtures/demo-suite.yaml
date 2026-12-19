@@ -1,0 +1,34 @@
+# Offline deterministic fixture suite demonstrating clean merge, text conflict,
+# and semantic conflict without external agent CLIs or network access.
+# See fixtures/README.md for initializing fixtures/repo from fixtures/base-repo.
+schemaVersion: "1.0.0"
+id: "fixture-demo-suite"
+name: "Offline Fixture Suite"
+description: "Replays deterministic patches demonstrating clean merge, content conflict, and semantic conflict."
+fairnessMode: "budget-matched"
+baselineConfigId: "single-agent"
+trialsPerTask: 1
+seed: 20261219
+tasks:
+  - "tasks/clean-disjoint.yaml"
+  - "tasks/text-conflict.yaml"
+  - "tasks/semantic-conflict.yaml"
+configs:
+  - id: "single-agent"
+    label: "Single Agent (Fixture)"
+    strategy: "single"
+    agentCount: 1
+    adapter: "fixture"
+    model: "fixture-model"
+    provider: "fixture"
+    fixture:
+      scriptFile: "steps.json"
+  - id: "multi-agent-2"
+    label: "Multi-Agent 2x (Fixture)"
+    strategy: "parallel-worktrees"
+    agentCount: 2
+    adapter: "fixture"
+    model: "fixture-model"
+    provider: "fixture"
+    fixture:
+      scriptFile: "steps.json"

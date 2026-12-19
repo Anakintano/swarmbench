@@ -1,0 +1,41 @@
+{
+  "name": "swarmbench-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Paired, reproducible 1-agent vs N-agent coding benchmark platform on real git worktrees.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vitronium/swarmbench.git"
+  },
+  "homepage": "https://github.com/vitronium/swarmbench#readme",
+  "bugs": {
+    "url": "https://github.com/vitronium/swarmbench/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @swarmbench/core && npm run build -w @swarmbench/cli && npm run build -w @swarmbench/web",
+    "typecheck": "npm run typecheck -w @swarmbench/core && npm run typecheck -w @swarmbench/cli && npm run typecheck -w @swarmbench/web",
+    "test": "vitest run",
+    "test:security": "vitest run tests/security",
+    "schema:emit": "node packages/cli/dist/index.js schema --out schemas",
+    "schema:check": "node packages/cli/dist/index.js schema --out schemas --check",
+    "demo:emit": "node packages/cli/dist/index.js demo-data --out data/demo/synthetic-suite.json",
+    "demo:check": "node packages/cli/dist/index.js demo-data --out data/demo/synthetic-suite.json --check",
+    "verify": "npm run build && npm run typecheck && npm run schema:check && npm run demo:check && npm test",
+    "dev:web": "npm run dev -w @swarmbench/web"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,55 @@
+name: Release Verify
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+# Note: After the first manual npm publish establishes the package names,
+# configure npm OIDC Trusted Publishing and add a publish job with:
+#   permissions: { contents: read, id-token: write }
+# No long-lived NPM_TOKEN secret is required or used here.
+
+jobs:
+  verify-and-pack:
+    name: Verify Release & Pack Tarballs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run full verification gate
+        run: npm run verify
+
+      - name: Pack publishable workspace tarballs
+        run: |
+          mkdir -p .release-artifacts
+          npm pack -w @swarmbench/core --pack-destination .release-artifacts
+          npm pack -w @swarmbench/cli --pack-destination .release-artifacts
+
+      - name: Upload release tarballs
+        uses: actions/upload-artifact@v7
+        with:
+          name: swarmbench-tarballs-${{ github.ref_name }}
+          path: .release-artifacts/*.tgz
+          retention-days: 30

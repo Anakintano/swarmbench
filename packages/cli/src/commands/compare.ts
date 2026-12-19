@@ -1,0 +1,405 @@
+import path from "node:path";
+import { aggregateSuite, type BenchmarkResult } from "@swarmbench/core";
+import { loadBenchmarkResult } from "@swarmbench/core/node";
+import { CliError, EXIT_FAILURE, EXIT_USAGE } from "../util/exit-codes.js";
+import {
+  formatDeltaPp,
+  formatMultiplier,
+  formatPValue,
+  formatPercent,
+  formatUsd,
+  formatWarn,
+  formatWilson,
+  hasSyntheticData,
+  renderMarkdownTable,
+  renderTable,
+  shortHash,
+} from "../util/format.js";
+
+export type CompareFormat = "text" | "json" | "markdown";
+
+export interface CompareOptions {
+  baseline?: string;
+  format?: string;
+  includeSynthetic?: boolean;
+}
+
+const VALID_FORMATS = new Set<CompareFormat>(["text", "json", "markdown"]);
+
+function parseFormat(raw: string | undefined): CompareFormat {
+  if (!raw) {
+    return "text";
+  }
+  const normalized = raw.trim().toLowerCase() as CompareFormat;
+  if (!VALID_FORMATS.has(normalized)) {
+    throw new CliError(
+      `Invalid --format '${raw}'. Expected one of: text, json, markdown.`,
+      EXIT_USAGE,
+    );
+  }
+  return normalized;
+}
+
+function assertSyntheticAllowed(
+  results: readonly { label: string; data: BenchmarkResult }[],
+  includeSynthetic: boolean,
+): void {
+  if (includeSynthetic) {
+    return;
+  }
+  const syntheticLabels = results.filter((r) => hasSyntheticData(r.data)).map((r) => r.label);
+  if (syntheticLabels.length > 0) {
+    throw new CliError(
+      `Refusing to include synthetic data in empirical comparison (${syntheticLabels.join(", ")}).\n` +
+        `Synthetic records are simulated demo outputs, not empirical measurements.\n` +
+        `Re-run with --include-synthetic to acknowledge and compare them explicitly.`,
+      EXIT_FAILURE,
+    );
+  }
+}
+
+function formatUnderpoweredReasons(reasons: readonly string[]): string {
+  const parts: string[] = [];
+  for (const reason of reasons) {
+    if (reason === "n_lt_20") {
+      parts.push("N < 20 tasks");
+    } else if (reason === "discordant_lt_10") {
+      parts.push("discordant pairs < 10");
+    } else {
+      parts.push(reason);
+    }
+  }
+  return parts.join("; ");
+}
+
+function compareWithinResult(
+  result: BenchmarkResult,
+  fileArg: string,
+  baselineArg: string | undefined,
+  format: CompareFormat,
+  includeSynthetic: boolean,
+): void {
+  const baselineId = baselineArg ?? result.suite.baselineConfigId;
+  const baselineCfg = result.configs.find((c) => c.id === baselineId);
+  if (!baselineCfg) {
+    throw new CliError(
+      `Baseline config '${baselineId}' not found in '${fileArg}'. Available configs: ${result.configs.map((c) => c.id).join(", ")}.`,
+      EXIT_USAGE,
+    );
+  }
+
+  const aggregates =
+    baselineArg && baselineArg !== result.suite.baselineConfigId
+      ? aggregateSuite(
+          {
+            configs: result.configs,
+            tasks: result.tasks,
+            trials: result.trials,
+            baselineConfigId: baselineId,
+          },
+          {
+            empiricalOnly: !includeSynthetic,
+            seed: result.manifest.seed,
+            bootstrapIterations: result.manifest.bootstrapIterations,
+          },
+        )
+      : result.aggregates;
+
+  if (format === "json") {
+    const payload = {
+      mode: "single-run",
+      file: fileArg,
+      suiteId: result.suite.id,
+      provenance: result.provenance,
+      syntheticNotice: result.syntheticNotice,
+      baselineConfigId: baselineId,
+      manifestHash: result.manifest.manifestHash,
+      contentHash: result.manifest.contentHash,
+      underpowered: aggregates.underpowered,
+      underpoweredReasons: aggregates.underpoweredReasons,
+      byConfig: aggregates.byConfig,
+      comparisonsVsBaseline: aggregates.comparisonsVsBaseline,
+    };
+    process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+    return;
+  }
+
+  const headers = [
+    "Config",
+    "Pass (95% Wilson CI)",
+    "Delta",
+    "Disc +/-",
+    "McNemar p",
+    "Wilcoxon p",
+    "Speedup",
+    "Token Mult",
+    "Cost Mult",
+    "Conflicts",
+    "Pareto",
+  ];
+  const alignments = [
+    "left",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "left",
+  ] as const;
+
+  const cmpById = new Map(aggregates.comparisonsVsBaseline.map((c) => [c.comparatorConfigId, c]));
+  const rows = aggregates.byConfig.map((cfg) => {
+    const cmp = cmpById.get(cfg.configId);
+    const conflictSummary = `${formatPercent(cfg.textConflictRate)} / ${formatPercent(cfg.semanticConflictRate)}`;
+    if (!cmp) {
+      return [
+        cfg.configId,
+        formatWilson(cfg.passRate),
+        "\u2014",
+        "\u2014",
+        "\u2014",
+        "\u2014",
+        "1.00\u00d7",
+        "1.00\u00d7",
+        "1.00\u00d7",
+        conflictSummary,
+        "baseline",
+      ];
+    }
+    return [
+      cfg.configId,
+      formatWilson(cfg.passRate),
+      formatDeltaPp(cmp.passRateDelta),
+      `+${cmp.mcnemar.multiOnlyPass} / \u2212${cmp.mcnemar.singleOnlyPass}`,
+      formatPValue(cmp.mcnemar.exactP),
+      formatPValue(cmp.wallClockDeltaWilcoxon?.pValue ?? null),
+      formatMultiplier(cmp.wallClockSpeedup),
+      formatMultiplier(cmp.tokenMultiplier),
+      formatMultiplier(cmp.costMultiplier),
+      conflictSummary,
+      cmp.paretoTag,
+    ];
+  });
+
+  const synthBanner = result.syntheticNotice
+    ? `NOTICE: ${result.syntheticNotice.syntheticLabel} (seed ${result.syntheticNotice.seed})\n`
+    : "";
+  const powerBanner = aggregates.underpowered
+    ? `Warning: Underpowered comparison (${formatUnderpoweredReasons(aggregates.underpoweredReasons)}). Do not treat point estimates as conclusive.\n`
+    : "";
+
+  if (format === "markdown") {
+    const lines = [
+      `## Comparison: ${result.suite.name} (\`${result.suite.id}\`)`,
+      "",
+      ...(synthBanner ? [`> ${synthBanner.trim()}`, ""] : []),
+      `- Baseline: \`${baselineId}\``,
+      `- Provenance: \`${result.provenance}\``,
+      `- Tasks: ${aggregates.totalTasks} (${aggregates.repoClusterCount} repo cluster(s))`,
+      `- \`manifestHash\`: \`${result.manifest.manifestHash}\``,
+      `- \`contentHash\`: \`${result.manifest.contentHash}\``,
+      "",
+      ...(powerBanner ? [`> ${powerBanner.trim()}`, ""] : []),
+      renderMarkdownTable(headers, rows, alignments),
+      "",
+      "_Conflicts column shows Text Conflict % / Semantic Break %._",
+    ];
+    process.stdout.write(`${lines.join("\n")}\n`);
+    return;
+  }
+
+  process.stdout.write(
+    (synthBanner ? `${formatWarn(synthBanner.trimEnd(), process.stdout)}\n` : "") +
+      `Comparison: ${result.suite.name} (${result.suite.id})  baseline=${baselineId}  provenance=${result.provenance}\n` +
+      `Tasks: ${aggregates.totalTasks}  Repos: ${aggregates.repoClusterCount}  manifestHash=${shortHash(result.manifest.manifestHash)}  contentHash=${shortHash(result.manifest.contentHash)}\n\n` +
+      renderTable(headers, rows, alignments) +
+      "\nConflicts column: Text Conflict % / Semantic Break %\n" +
+      (powerBanner ? `${formatWarn(powerBanner.trimEnd(), process.stdout)}\n` : ""),
+  );
+}
+
+function compareTwoResults(
+  resultA: BenchmarkResult,
+  fileA: string,
+  resultB: BenchmarkResult,
+  fileB: string,
+  format: CompareFormat,
+): void {
+  const byConfigA = new Map(resultA.aggregates.byConfig.map((c) => [c.configId, c]));
+  const byConfigB = new Map(resultB.aggregates.byConfig.map((c) => [c.configId, c]));
+  const configIds: string[] = [];
+  for (const cfg of resultA.aggregates.byConfig) {
+    configIds.push(cfg.configId);
+  }
+  for (const cfg of resultB.aggregates.byConfig) {
+    if (!byConfigA.has(cfg.configId)) {
+      configIds.push(cfg.configId);
+    }
+  }
+
+  const contentHashMatch = resultA.manifest.contentHash === resultB.manifest.contentHash;
+  const diffs = configIds.map((configId) => {
+    const a = byConfigA.get(configId);
+    const b = byConfigB.get(configId);
+    const passA = a?.passRate?.estimate ?? null;
+    const passB = b?.passRate?.estimate ?? null;
+    const passDelta = passA !== null && passB !== null ? passB - passA : null;
+    const costA = a?.costPerResolvedTaskUsd ?? null;
+    const costB = b?.costPerResolvedTaskUsd ?? null;
+    const costRatio = costA !== null && costB !== null && costA > 0 ? costB / costA : null;
+    return {
+      configId,
+      passRateA: passA,
+      passRateB: passB,
+      passRateDelta: passDelta,
+      costPerResolvedA: costA,
+      costPerResolvedB: costB,
+      costRatioBOverA: costRatio,
+      textConflictRateA: a?.textConflictRate ?? null,
+      textConflictRateB: b?.textConflictRate ?? null,
+      lockfileConflictRateA: a?.lockfileConflictRate ?? null,
+      lockfileConflictRateB: b?.lockfileConflictRate ?? null,
+      semanticConflictRateA: a?.semanticConflictRate ?? null,
+      semanticConflictRateB: b?.semanticConflictRate ?? null,
+    };
+  });
+
+  if (format === "json") {
+    const payload = {
+      mode: "two-run-diff",
+      runA: {
+        file: fileA,
+        suiteId: resultA.suite.id,
+        provenance: resultA.provenance,
+        syntheticNotice: resultA.syntheticNotice,
+        contentHash: resultA.manifest.contentHash,
+        manifestHash: resultA.manifest.manifestHash,
+      },
+      runB: {
+        file: fileB,
+        suiteId: resultB.suite.id,
+        provenance: resultB.provenance,
+        syntheticNotice: resultB.syntheticNotice,
+        contentHash: resultB.manifest.contentHash,
+        manifestHash: resultB.manifest.manifestHash,
+      },
+      contentHashMatch,
+      configs: diffs,
+    };
+    process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+    return;
+  }
+
+  const headers = [
+    "Config",
+    "Pass A",
+    "Pass B",
+    "Delta (B-A)",
+    "Cost/Pass A",
+    "Cost/Pass B",
+    "Cost B/A",
+    "Text Conf A->B",
+    "Lock Conf A->B",
+    "Sem Break A->B",
+  ];
+  const alignments = [
+    "left",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+  ] as const;
+
+  const rows = diffs.map((d) => [
+    d.configId,
+    formatPercent(d.passRateA),
+    formatPercent(d.passRateB),
+    formatDeltaPp(d.passRateDelta),
+    formatUsd(d.costPerResolvedA),
+    formatUsd(d.costPerResolvedB),
+    formatMultiplier(d.costRatioBOverA),
+    `${formatPercent(d.textConflictRateA)} -> ${formatPercent(d.textConflictRateB)}`,
+    `${formatPercent(d.lockfileConflictRateA)} -> ${formatPercent(d.lockfileConflictRateB)}`,
+    `${formatPercent(d.semanticConflictRateA)} -> ${formatPercent(d.semanticConflictRateB)}`,
+  ]);
+
+  const synthWarnings: string[] = [];
+  if (resultA.syntheticNotice) {
+    synthWarnings.push(`Run A: ${resultA.syntheticNotice.syntheticLabel} (seed ${resultA.syntheticNotice.seed})`);
+  } else if (hasSyntheticData(resultA)) {
+    synthWarnings.push(`Run A contains mixed synthetic trial records (not purely empirical measurements).`);
+  }
+  if (resultB.syntheticNotice) {
+    synthWarnings.push(`Run B: ${resultB.syntheticNotice.syntheticLabel} (seed ${resultB.syntheticNotice.seed})`);
+  } else if (hasSyntheticData(resultB)) {
+    synthWarnings.push(`Run B contains mixed synthetic trial records (not purely empirical measurements).`);
+  }
+
+  if (format === "markdown") {
+    const lines = [
+      `## Run Diff: \`${resultA.suite.id}\` vs \`${resultB.suite.id}\``,
+      "",
+      ...(synthWarnings.length > 0 ? synthWarnings.map((w) => `> NOTICE: ${w}`).concat([""]) : []),
+      `- Run A: \`${fileA}\` (provenance: \`${resultA.provenance}\`, \`contentHash\`: \`${resultA.manifest.contentHash}\`)`,
+      `- Run B: \`${fileB}\` (provenance: \`${resultB.provenance}\`, \`contentHash\`: \`${resultB.manifest.contentHash}\`)`,
+      `- \`contentHash\` identical: **${contentHashMatch ? "yes" : "no"}**`,
+      "",
+      renderMarkdownTable(headers, rows, alignments),
+    ];
+    process.stdout.write(`${lines.join("\n")}\n`);
+    return;
+  }
+
+  process.stdout.write(
+    (synthWarnings.length > 0
+      ? synthWarnings.map((w) => formatWarn(`NOTICE: ${w}`, process.stdout)).join("\n") + "\n"
+      : "") +
+      `Run A: ${fileA}  suite=${resultA.suite.id}  provenance=${resultA.provenance}  contentHash=${shortHash(resultA.manifest.contentHash)}\n` +
+      `Run B: ${fileB}  suite=${resultB.suite.id}  provenance=${resultB.provenance}  contentHash=${shortHash(resultB.manifest.contentHash)}\n` +
+      `contentHash match: ${contentHashMatch ? "yes" : "no"}\n\n` +
+      renderTable(headers, rows, alignments) +
+      "\n",
+  );
+}
+
+export async function runCompareCommand(
+  resultAArg: string,
+  resultBArg: string | undefined,
+  options: CompareOptions,
+): Promise<void> {
+  if (!resultAArg || resultAArg.includes("\0") || /^\\\\[.?]\\/.test(resultAArg)) {
+    throw new CliError(`Invalid result path '${resultAArg}'.`, EXIT_USAGE);
+  }
+  if (resultBArg && (resultBArg.includes("\0") || /^\\\\[.?]\\/.test(resultBArg))) {
+    throw new CliError(`Invalid result path '${resultBArg}'.`, EXIT_USAGE);
+  }
+
+  const format = parseFormat(options.format);
+  const includeSynthetic = Boolean(options.includeSynthetic);
+  const resultA = loadBenchmarkResult(path.resolve(process.cwd(), resultAArg));
+
+  if (!resultBArg) {
+    assertSyntheticAllowed([{ label: resultAArg, data: resultA }], includeSynthetic);
+    compareWithinResult(resultA, resultAArg, options.baseline, format, includeSynthetic);
+    return;
+  }
+
+  const resultB = loadBenchmarkResult(path.resolve(process.cwd(), resultBArg));
+  assertSyntheticAllowed(
+    [
+      { label: resultAArg, data: resultA },
+      { label: resultBArg, data: resultB },
+    ],
+    includeSynthetic,
+  );
+  compareTwoResults(resultA, resultAArg, resultB, resultBArg, format);
+}

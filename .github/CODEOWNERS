@@ -1,0 +1,7 @@
+# Default repository owners
+* @vitronium
+
+# Sensitive workflow, benchmark task, and statistical engine paths
+/.github/workflows/ @vitronium
+/tasks/ @vitronium
+/packages/core/src/stats/ @vitronium

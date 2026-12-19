@@ -1,0 +1,181 @@
+[
+  {
+    "taskId": "fixture-clean-disjoint",
+    "role": "solo",
+    "workerIndex": 0,
+    "patchFile": "patches/single-clean.patch",
+    "usage": {
+      "uncachedInputTokens": 4200,
+      "cacheReadInputTokens": 1200,
+      "cacheCreationInputTokens": 800,
+      "outputTokens": 650,
+      "reasoningOutputTokens": 0,
+      "reasoningIncludedInOutput": true,
+      "costUsd": null,
+      "costProvenance": "unknown",
+      "costNote": "Fixture simulated token usage (not empirical measurements)"
+    },
+    "wallClockMs": 1800,
+    "branchCheckPassed": true,
+    "claimedSuccess": true
+  },
+  {
+    "taskId": "fixture-clean-disjoint",
+    "role": "worker",
+    "workerIndex": 0,
+    "patchFile": "patches/worker0-disjoint.patch",
+    "usage": {
+      "uncachedInputTokens": 3100,
+      "cacheReadInputTokens": 900,
+      "cacheCreationInputTokens": 500,
+      "outputTokens": 410,
+      "reasoningOutputTokens": 0,
+      "reasoningIncludedInOutput": true,
+      "costUsd": null,
+      "costProvenance": "unknown",
+      "costNote": "Fixture simulated token usage (not empirical measurements)"
+    },
+    "wallClockMs": 1050,
+    "branchCheckPassed": true,
+    "claimedSuccess": true
+  },
+  {
+    "taskId": "fixture-clean-disjoint",
+    "role": "worker",
+    "workerIndex": 1,
+    "patchFile": "patches/worker1-disjoint.patch",
+    "usage": {
+      "uncachedInputTokens": 2950,
+      "cacheReadInputTokens": 850,
+      "cacheCreationInputTokens": 450,
+      "outputTokens": 390,
+      "reasoningOutputTokens": 0,
+      "reasoningIncludedInOutput": true,
+      "costUsd": null,
+      "costProvenance": "unknown",
+      "costNote": "Fixture simulated token usage (not empirical measurements)"
+    },
+    "wallClockMs": 980,
+    "branchCheckPassed": true,
+    "claimedSuccess": true
+  },
+  {
+    "taskId": "fixture-text-conflict",
+    "role": "solo",
+    "workerIndex": 0,
+    "patchFile": "patches/worker0-conflict.patch",
+    "usage": {
+      "uncachedInputTokens": 3800,
+      "cacheReadInputTokens": 1000,
+      "cacheCreationInputTokens": 600,
+      "outputTokens": 420,
+      "reasoningOutputTokens": 0,
+      "reasoningIncludedInOutput": true,
+      "costUsd": null,
+      "costProvenance": "unknown",
+      "costNote": "Fixture simulated token usage (not empirical measurements)"
+    },
+    "wallClockMs": 1400,
+    "branchCheckPassed": true,
+    "claimedSuccess": true
+  },
+  {
+    "taskId": "fixture-text-conflict",
+    "role": "worker",
+    "workerIndex": 0,
+    "patchFile": "patches/worker0-conflict.patch",
+    "usage": {
+      "uncachedInputTokens": 3600,
+      "cacheReadInputTokens": 900,
+      "cacheCreationInputTokens": 600,
+      "outputTokens": 400,
+      "reasoningOutputTokens": 0,
+      "reasoningIncludedInOutput": true,
+      "costUsd": null,
+      "costProvenance": "unknown",
+      "costNote": "Fixture simulated token usage (not empirical measurements)"
+    },
+    "wallClockMs": 1100,
+    "branchCheckPassed": true,
+    "claimedSuccess": true
+  },
+  {
+    "taskId": "fixture-text-conflict",
+    "role": "worker",
+    "workerIndex": 1,
+    "patchFile": "patches/worker1-conflict.patch",
+    "usage": {
+      "uncachedInputTokens": 3550,
+      "cacheReadInputTokens": 950,
+      "cacheCreationInputTokens": 550,
+      "outputTokens": 390,
+      "reasoningOutputTokens": 0,
+      "reasoningIncludedInOutput": true,
+      "costUsd": null,
+      "costProvenance": "unknown",
+      "costNote": "Fixture simulated token usage (not empirical measurements)"
+    },
+    "wallClockMs": 1150,
+    "branchCheckPassed": true,
+    "claimedSuccess": true
+  },
+  {
+    "taskId": "fixture-semantic-conflict",
+    "role": "solo",
+    "workerIndex": 0,
+    "usage": {
+      "uncachedInputTokens": 4600,
+      "cacheReadInputTokens": 1100,
+      "cacheCreationInputTokens": 700,
+      "outputTokens": 680,
+      "reasoningOutputTokens": 0,
+      "reasoningIncludedInOutput": true,
+      "costUsd": null,
+      "costProvenance": "unknown",
+      "costNote": "Fixture simulated token usage (not empirical measurements)"
+    },
+    "wallClockMs": 2000,
+    "branchCheckPassed": false,
+    "claimedSuccess": false
+  },
+  {
+    "taskId": "fixture-semantic-conflict",
+    "role": "worker",
+    "workerIndex": 0,
+    "patchFile": "patches/worker0-semantic.patch",
+    "usage": {
+      "uncachedInputTokens": 3900,
+      "cacheReadInputTokens": 900,
+      "cacheCreationInputTokens": 600,
+      "outputTokens": 510,
+      "reasoningOutputTokens": 0,
+      "reasoningIncludedInOutput": true,
+      "costUsd": null,
+      "costProvenance": "unknown",
+      "costNote": "Fixture simulated token usage (not empirical measurements)"
+    },
+    "wallClockMs": 1250,
+    "branchCheckPassed": true,
+    "claimedSuccess": true
+  },
+  {
+    "taskId": "fixture-semantic-conflict",
+    "role": "worker",
+    "workerIndex": 1,
+    "patchFile": "patches/worker1-semantic.patch",
+    "usage": {
+      "uncachedInputTokens": 3850,
+      "cacheReadInputTokens": 850,
+      "cacheCreationInputTokens": 550,
+      "outputTokens": 480,
+      "reasoningOutputTokens": 0,
+      "reasoningIncludedInOutput": true,
+      "costUsd": null,
+      "costProvenance": "unknown",
+      "costNote": "Fixture simulated token usage (not empirical measurements)"
+    },
+    "wallClockMs": 1200,
+    "branchCheckPassed": true,
+    "claimedSuccess": true
+  }
+]

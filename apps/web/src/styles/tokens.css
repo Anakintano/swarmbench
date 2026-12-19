@@ -1,0 +1,148 @@
+/* Exact design tokens from docs/DESIGN_SYSTEM.md Section 2 */
+:root {
+  color-scheme: light;
+
+  /* Surfaces (light-first paper aesthetic) */
+  --bg-canvas: #f6f8fa;          /* Subtle drafting-desk ground */
+  --bg-paper: #ffffff;           /* Primary card / table / article surface */
+  --bg-subtle: #f0f3f6;          /* Table header, inset panels, code header */
+  --bg-inset: #e8edf2;           /* Active filter / hover row fill */
+  --bg-overlay: #ffffff;         /* Drawer / tooltip surface */
+
+  /* Hairlines */
+  --border-subtle: #e1e6ec;      /* Row dividers, chart gridlines */
+  --border-default: #c8d1da;     /* Card frames, inputs, buttons */
+  --border-strong: #8c97a4;      /* Focus rings, active tab underlines, table rule */
+
+  /* Ink hierarchy (verified on --bg-paper / --bg-canvas) */
+  --ink-primary: #111418;        /* 18.47:1 on paper */
+  --ink-secondary: #3d4752;      /* 9.45:1 on paper */
+  --ink-muted: #57606a;          /* 6.39:1 on paper, 6.00:1 on canvas */
+  --ink-faint: #6e7781;          /* 4.55:1 on paper — micro-captions only */
+  --ink-link: #0b5394;           /* 7.84:1 on paper */
+  --ink-inverse: #ffffff;
+
+  /* Primary solid control */
+  --control-primary-bg: #111418;
+  --control-primary-ink: #ffffff; /* 18.47:1 */
+
+  /* Semantic & outcome palette (colorblind-safe editorial inks) */
+  --color-pass: #145c39;         /* 8.02:1 on paper */
+  --color-pass-soft: #e6f2ec;
+  --color-fail: #9e2329;         /* 7.70:1 on paper */
+  --color-fail-soft: #f9e8e9;
+  --color-conflict: #8f4700;     /* 6.84:1 on paper — git text conflict */
+  --color-conflict-soft: #fbf0e3;
+  --color-semantic: #7d1d34;     /* 10.01:1 on paper — semantic break */
+  --color-semantic-soft: #f6e6ea;
+  --color-lockfile: #4a5568;     /* 7.53:1 on paper — manifest/lockfile conflict */
+  --color-lockfile-soft: #edf0f4;
+  --color-timeout: #6b4c1e;      /* 7.84:1 on paper — timeout / error */
+  --color-timeout-soft: #f4efe6;
+
+  /* Synthetic / Demo provenance banner (unmissable, restrained amber paper) */
+  --synth-bg: #fdf6e4;
+  --synth-border: #c9922b;
+  --synth-ink: #7a4500;          /* 7.27:1 on --synth-bg */
+
+  /* Agent configuration series */
+  --series-single: #334155;      /* 10.35:1 on paper (baseline slate) */
+  --series-multi-2: #0d6166;     /* 7.19:1 on paper (steel teal) */
+  --series-multi-3: #8a3f12;     /* 7.50:1 on paper (burnt sienna) */
+
+  /* Coupling category colors (muted, print-friendly) */
+  --coupling-disjoint: #0d6166;        /* 7.19:1 */
+  --coupling-shared-interface: #2f5597;/* 7.32:1 */
+  --coupling-hotspot: #9e2329;         /* 7.70:1 */
+  --coupling-refactor: #6b4c1e;        /* 7.84:1 */
+  --coupling-read-heavy-audit: #4a5568;/* 7.53:1 */
+
+  /* Typography (100% offline system stacks) */
+  --font-sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing scale (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Crisp engineering radii (max 6px) */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  /* Flat elevation */
+  --shadow-none: none;
+  --shadow-drawer: -4px 0 24px rgba(17, 20, 24, 0.08);
+  --shadow-tooltip: 0 2px 8px rgba(17, 20, 24, 0.12);
+
+  /* Layout */
+  --max-width: 1240px;
+  --header-height: 52px;
+  --drawer-width: 640px;
+  --z-header: 20;
+  --z-banner: 25;
+  --z-drawer: 40;
+  --z-tooltip: 50;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0c0f13;
+  --bg-paper: #11151a;
+  --bg-subtle: #171c23;
+  --bg-inset: #1f262f;
+  --bg-overlay: #161b22;
+
+  --border-subtle: #212832;
+  --border-default: #303945;
+  --border-strong: #5c6877;
+
+  --ink-primary: #e6edf3;        /* 15.51:1 on paper */
+  --ink-secondary: #b1bac4;      /* 9.33:1 on paper */
+  --ink-muted: #8b949e;          /* 5.96:1 on paper, 6.24:1 on canvas */
+  --ink-faint: #7d8590;          /* 4.91:1 on paper */
+  --ink-link: #79b8ff;           /* 8.82:1 on paper */
+  --ink-inverse: #11151a;
+
+  --control-primary-bg: #e6edf3;
+  --control-primary-ink: #11151a;/* 15.51:1 */
+
+  --color-pass: #5ec28b;         /* 8.35:1 */
+  --color-pass-soft: #13281d;
+  --color-fail: #f07a7e;         /* 6.80:1 */
+  --color-fail-soft: #2c1518;
+  --color-conflict: #f0b35e;     /* 9.87:1 */
+  --color-conflict-soft: #2a2011;
+  --color-semantic: #e58296;     /* 6.95:1 */
+  --color-semantic-soft: #29161c;
+  --color-lockfile: #a3b1c2;     /* 8.40:1 */
+  --color-lockfile-soft: #1d232b;
+  --color-timeout: #d6b370;      /* 9.20:1 */
+  --color-timeout-soft: #251f13;
+
+  --synth-bg: #261e10;
+  --synth-border: #87631d;
+  --synth-ink: #f2c66d;          /* 10.25:1 on --synth-bg */
+
+  --series-single: #a8b5c5;      /* 8.80:1 */
+  --series-multi-2: #5cc9c4;     /* 9.26:1 */
+  --series-multi-3: #eb9b63;     /* 8.20:1 */
+
+  --coupling-disjoint: #5cc9c4;
+  --coupling-shared-interface: #7ba4e0; /* 7.18:1 */
+  --coupling-hotspot: #f07a7e;          /* 6.80:1 */
+  --coupling-refactor: #d6b370;         /* 9.20:1 */
+  --coupling-read-heavy-audit: #a3b1c2; /* 8.40:1 */
+
+  --shadow-drawer: -4px 0 24px rgba(0, 0, 0, 0.45);
+  --shadow-tooltip: 0 2px 10px rgba(0, 0, 0, 0.55);
+}

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+    <defs>
+      <pattern id="p-diag" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,0.42)" stroke-width="2"/>
+      </pattern>
+      <pattern id="p-cross" width="8" height="8" patternUnits="userSpaceOnUse">
+        <path d="M0 0L8 8M8 0L0 8" stroke="rgba(255,255,255,0.38)" stroke-width="1.4"/>
+      </pattern>
+      <pattern id="p-vert" width="6" height="6" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,0.42)" stroke-width="1.5"/>
+      </pattern>
+      <pattern id="p-dot" width="6" height="6" patternUnits="userSpaceOnUse">
+        <circle cx="3" cy="3" r="1.2" fill="rgba(255,255,255,0.48)"/>
+      </pattern>
+    </defs>
+
+    <rect width="1200" height="675" fill="#f6f8fa"/>
+    <rect x="0" y="0" width="1200" height="5" fill="#111418"/>
+
+    
+    <g transform="translate(48,34)">
+      <rect x="0" y="0" width="8.64" height="8.64" fill="none" stroke="#111418" stroke-width="2"/>
+      <rect x="12" y="0" width="8.64" height="8.64" fill="none" stroke="#111418" stroke-width="2"/>
+      <rect x="0" y="12" width="8.64" height="8.64" fill="none" stroke="#111418" stroke-width="2"/>
+      <rect x="12" y="12" width="8.64" height="8.64" fill="#0d6166" stroke="#0d6166" stroke-width="2"/>
+    </g>
+  
+    <text x="82" y="52" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="15" font-weight="600" fill="#111418">swarmbench</text>
+    <text x="1152" y="52" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#57606a">Mutually exclusive outcome buckets · 135 synthetic trials</text>
+
+    <text x="48" y="96" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="30" font-weight="600" fill="#111418" letter-spacing="-0.02em">Clean git merges still fail tests: conflict &amp; outcome taxonomy</text>
+
+    <rect x="48" y="122" width="1104" height="472" rx="4" fill="#ffffff" stroke="#c8d1da" stroke-width="1.2"/>
+    <text x="76" y="156" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="12" font-weight="600" fill="#57606a">CONFIGURATION</text>
+    <text x="254" y="156" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" font-weight="600" fill="#57606a">0%</text>
+    <text x="680" y="156" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" font-weight="600" fill="#57606a">50%</text>
+    <text x="1106" y="156" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" font-weight="600" fill="#57606a">100%</text>
+    <line x1="48" y1="168" x2="1152" y2="168" stroke="#e1e6ec" stroke-width="1"/>
+
+    
+      <text x="76" y="218" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="14.5" font-weight="600" fill="#111418">single-agent</text>
+      <text x="76" y="238" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" fill="#57606a">1 agent · 45 trials</text>
+      <rect x="254" y="194" width="852" height="54" fill="#f0f3f6" stroke="#c8d1da" stroke-width="1"/>
+    <rect x="254.0" y="194" width="605.9" height="54" fill="#145c39"/>
+          <rect x="534.9" y="210" width="44" height="22" rx="2" fill="#ffffff" fill-opacity="0.92"/>
+          <text x="556.9" y="225" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" font-weight="600" fill="#111418">71%</text>
+        <rect x="859.9" y="194" width="37.9" height="54" fill="#6b4c1e"/><rect x="859.9" y="194" width="37.9" height="54" fill="url(#p-dot)"/><rect x="897.7" y="194" width="208.3" height="54" fill="#9e2329"/>
+          <rect x="979.9" y="210" width="44" height="22" rx="2" fill="#ffffff" fill-opacity="0.92"/>
+          <text x="1001.9" y="225" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" font-weight="600" fill="#111418">24%</text>
+        <line x1="254" y1="194" x2="254" y2="248" stroke="#c8d1da" stroke-width="1"/>
+      <text x="76" y="318" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="14.5" font-weight="600" fill="#111418">multi-agent-2</text>
+      <text x="76" y="338" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" fill="#57606a">2 agents · 45 trials</text>
+      <rect x="254" y="294" width="852" height="54" fill="#f0f3f6" stroke="#c8d1da" stroke-width="1"/>
+    <rect x="254.0" y="294" width="549.1" height="54" fill="#145c39"/>
+          <rect x="506.5" y="310" width="44" height="22" rx="2" fill="#ffffff" fill-opacity="0.92"/>
+          <text x="528.5" y="325" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" font-weight="600" fill="#111418">64%</text>
+        <rect x="803.1" y="294" width="75.7" height="54" fill="#7d1d34"/><rect x="803.1" y="294" width="75.7" height="54" fill="url(#p-diag)"/>
+          <rect x="818.9" y="310" width="44" height="22" rx="2" fill="#ffffff" fill-opacity="0.92"/>
+          <text x="840.9" y="325" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" font-weight="600" fill="#111418">9%</text>
+        <rect x="878.8" y="294" width="151.5" height="54" fill="#8f4700"/><rect x="878.8" y="294" width="151.5" height="54" fill="url(#p-cross)"/>
+          <rect x="932.5" y="310" width="44" height="22" rx="2" fill="#ffffff" fill-opacity="0.92"/>
+          <text x="954.5" y="325" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" font-weight="600" fill="#111418">18%</text>
+        <rect x="1030.3" y="294" width="18.9" height="54" fill="#4a5568"/><rect x="1030.3" y="294" width="18.9" height="54" fill="url(#p-vert)"/><rect x="1049.2" y="294" width="56.8" height="54" fill="#9e2329"/><line x1="254" y1="294" x2="254" y2="348" stroke="#c8d1da" stroke-width="1"/>
+      <text x="76" y="418" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="14.5" font-weight="600" fill="#111418">multi-agent-3</text>
+      <text x="76" y="438" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" fill="#57606a">3 agents · 45 trials</text>
+      <rect x="254" y="394" width="852" height="54" fill="#f0f3f6" stroke="#c8d1da" stroke-width="1"/>
+    <rect x="254.0" y="394" width="435.5" height="54" fill="#145c39"/>
+          <rect x="449.7" y="410" width="44" height="22" rx="2" fill="#ffffff" fill-opacity="0.92"/>
+          <text x="471.7" y="425" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" font-weight="600" fill="#111418">51%</text>
+        <rect x="689.5" y="394" width="113.6" height="54" fill="#7d1d34"/><rect x="689.5" y="394" width="113.6" height="54" fill="url(#p-diag)"/>
+          <rect x="724.3" y="410" width="44" height="22" rx="2" fill="#ffffff" fill-opacity="0.92"/>
+          <text x="746.3" y="425" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" font-weight="600" fill="#111418">13%</text>
+        <rect x="803.1" y="394" width="208.3" height="54" fill="#8f4700"/><rect x="803.1" y="394" width="208.3" height="54" fill="url(#p-cross)"/>
+          <rect x="885.2" y="410" width="44" height="22" rx="2" fill="#ffffff" fill-opacity="0.92"/>
+          <text x="907.2" y="425" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" font-weight="600" fill="#111418">24%</text>
+        <rect x="1011.3" y="394" width="18.9" height="54" fill="#4a5568"/><rect x="1011.3" y="394" width="18.9" height="54" fill="url(#p-vert)"/><rect x="1030.3" y="394" width="37.9" height="54" fill="#6b4c1e"/><rect x="1030.3" y="394" width="37.9" height="54" fill="url(#p-dot)"/><rect x="1068.1" y="394" width="37.9" height="54" fill="#9e2329"/><line x1="254" y1="394" x2="254" y2="448" stroke="#c8d1da" stroke-width="1"/>
+    <line x1="76" y1="488" x2="1124" y2="488" stroke="#e1e6ec" stroke-width="1"/>
+    
+      <rect x="84" y="510" width="20" height="16" rx="2" fill="#145c39"/>
+      
+      <rect x="84" y="510" width="20" height="16" rx="2" fill="none" stroke="#c8d1da" stroke-width="1"/>
+      <text x="114" y="523" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="14" font-weight="500" fill="#111418">Clean Pass</text>
+      <text x="324" y="523" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="13" fill="#57606a">84 / 135</text>
+    
+      <rect x="424" y="510" width="20" height="16" rx="2" fill="#7d1d34"/>
+      <rect x="424" y="510" width="20" height="16" rx="2" fill="url(#p-diag)"/>
+      <rect x="424" y="510" width="20" height="16" rx="2" fill="none" stroke="#c8d1da" stroke-width="1"/>
+      <text x="454" y="523" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="14" font-weight="500" fill="#111418">Semantic Break</text>
+      <text x="664" y="523" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="13" fill="#57606a">10 / 135</text>
+    
+      <rect x="764" y="510" width="20" height="16" rx="2" fill="#8f4700"/>
+      <rect x="764" y="510" width="20" height="16" rx="2" fill="url(#p-cross)"/>
+      <rect x="764" y="510" width="20" height="16" rx="2" fill="none" stroke="#c8d1da" stroke-width="1"/>
+      <text x="794" y="523" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="14" font-weight="500" fill="#111418">Git Text Conflict</text>
+      <text x="1004" y="523" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="13" fill="#57606a">19 / 135</text>
+    
+      <rect x="84" y="548" width="20" height="16" rx="2" fill="#4a5568"/>
+      <rect x="84" y="548" width="20" height="16" rx="2" fill="url(#p-vert)"/>
+      <rect x="84" y="548" width="20" height="16" rx="2" fill="none" stroke="#c8d1da" stroke-width="1"/>
+      <text x="114" y="561" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="14" font-weight="500" fill="#111418">Manifest/Lockfile</text>
+      <text x="324" y="561" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="13" fill="#57606a">2 / 135</text>
+    
+      <rect x="424" y="548" width="20" height="16" rx="2" fill="#6b4c1e"/>
+      <rect x="424" y="548" width="20" height="16" rx="2" fill="url(#p-dot)"/>
+      <rect x="424" y="548" width="20" height="16" rx="2" fill="none" stroke="#c8d1da" stroke-width="1"/>
+      <text x="454" y="561" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="14" font-weight="500" fill="#111418">Timeout / Error</text>
+      <text x="664" y="561" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="13" fill="#57606a">4 / 135</text>
+    
+      <rect x="764" y="548" width="20" height="16" rx="2" fill="#9e2329"/>
+      
+      <rect x="764" y="548" width="20" height="16" rx="2" fill="none" stroke="#c8d1da" stroke-width="1"/>
+      <text x="794" y="561" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="14" font-weight="500" fill="#111418">Task Fail</text>
+      <text x="1004" y="561" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="13" fill="#57606a">16 / 135</text>
+    
+
+    
+    <rect x="0" y="631" width="1200" height="44" fill="#fdf6e4"/>
+    <line x1="0" y1="631" x2="1200" y2="631" stroke="#c9922b" stroke-width="1.5"/>
+    <text x="48" y="658" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="13" font-weight="600" fill="#7a4500">SIMULATED DEMO DATA &#x2014; NOT EMPIRICAL MEASUREMENTS</text>
+    <text x="1152" y="658" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#7a4500">seed 20261219 · N = 15 tasks (underpowered) · vitronium/swarmbench</text>
+  
+  </svg>

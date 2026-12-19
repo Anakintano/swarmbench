@@ -1,0 +1,10 @@
+diff --git a/src/client.js b/src/client.js
+--- a/src/client.js
++++ b/src/client.js
+@@ -2,5 +2,5 @@
+ 
+ export function summarizeItems(items) {
+   const res = listItems(items);
+-  return res.items.length;
++  return { count: res.total, items: res.items };
+ }

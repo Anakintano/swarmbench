@@ -1,0 +1,5400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vitronium.github.io/swarmbench/schemas/result.schema.json",
+  "title": "swarmbench BenchmarkResult",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "suite": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "fairnessMode": {
+          "type": "string",
+          "enum": [
+            "budget-matched",
+            "unconstrained",
+            "oracle-decomposition"
+          ]
+        },
+        "baselineConfigId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "trialsPerTask": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "fairnessMode",
+        "baselineConfigId",
+        "trialsPerTask"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "string",
+      "enum": [
+        "synthetic",
+        "local-run",
+        "ci-verified",
+        "imported"
+      ]
+    },
+    "syntheticNotice": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "isSynthetic": {
+              "type": "boolean",
+              "const": true
+            },
+            "syntheticLabel": {
+              "type": "string",
+              "const": "SIMULATED DEMO DATA — NOT EMPIRICAL MEASUREMENTS"
+            },
+            "generatorVersion": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "assumptions": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
+          },
+          "required": [
+            "isSynthetic",
+            "syntheticLabel",
+            "generatorVersion",
+            "seed",
+            "assumptions"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "runId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        },
+        "finishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        },
+        "suiteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "fairnessMode": {
+          "type": "string",
+          "enum": [
+            "budget-matched",
+            "unconstrained",
+            "oracle-decomposition"
+          ]
+        },
+        "provenance": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "local-run",
+            "ci-verified",
+            "imported"
+          ]
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "bootstrapIterations": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "toolVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "nodeVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "gitVersion": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "osPlatform": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "pricingAsOf": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "pricingSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tasksDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "configsDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "trialsDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "contentHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "manifestHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "crlfWarning": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "runId",
+        "startedAt",
+        "finishedAt",
+        "suiteId",
+        "fairnessMode",
+        "provenance",
+        "seed",
+        "bootstrapIterations",
+        "toolVersion",
+        "nodeVersion",
+        "gitVersion",
+        "osPlatform",
+        "pricingAsOf",
+        "pricingSha256",
+        "tasksDigest",
+        "configsDigest",
+        "trialsDigest",
+        "contentHash",
+        "manifestHash"
+      ],
+      "additionalProperties": false
+    },
+    "configs": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "single",
+              "parallel-worktrees",
+              "sequential-handoff"
+            ]
+          },
+          "agentCount": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "adapter": {
+            "type": "string",
+            "enum": [
+              "fixture",
+              "command"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "strategy",
+          "agentCount",
+          "adapter",
+          "model",
+          "provider"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "repoId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "coupling": {
+            "type": "string",
+            "enum": [
+              "disjoint",
+              "shared-interface",
+              "hotspot",
+              "refactor",
+              "read-heavy-audit"
+            ]
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": [
+              "easy",
+              "medium",
+              "hard"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "repoId",
+          "coupling",
+          "difficulty",
+          "language"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "trials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "trialId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "taskId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "repoId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "coupling": {
+            "type": "string",
+            "enum": [
+              "disjoint",
+              "shared-interface",
+              "hotspot",
+              "refactor",
+              "read-heavy-audit"
+            ]
+          },
+          "configId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "trialIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "conflict",
+              "semantic-conflict",
+              "timeout",
+              "error"
+            ]
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "verifierExitCode": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verifierPassed": {
+            "type": "boolean"
+          },
+          "wallClockMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "totalUsage": {
+            "type": "object",
+            "properties": {
+              "uncachedInputTokens": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "cacheReadInputTokens": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "cacheCreationInputTokens": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "outputTokens": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "reasoningOutputTokens": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "reasoningIncludedInOutput": {
+                "type": "boolean"
+              },
+              "costUsd": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "costProvenance": {
+                "type": "string",
+                "enum": [
+                  "reported",
+                  "estimated",
+                  "unknown"
+                ]
+              },
+              "costNote": {
+                "type": "string",
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "uncachedInputTokens",
+              "cacheReadInputTokens",
+              "cacheCreationInputTokens",
+              "outputTokens",
+              "reasoningOutputTokens",
+              "reasoningIncludedInOutput",
+              "costUsd",
+              "costProvenance"
+            ],
+            "additionalProperties": false
+          },
+          "subAgents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "solo",
+                    "coordinator",
+                    "worker"
+                  ]
+                },
+                "workerIndex": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "branchName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "wallClockMs": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "exitCode": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "branchCheckPassed": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "claimedSuccess": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "usage": {
+                  "type": "object",
+                  "properties": {
+                    "uncachedInputTokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "cacheReadInputTokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "cacheCreationInputTokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "outputTokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "reasoningOutputTokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "reasoningIncludedInOutput": {
+                      "type": "boolean"
+                    },
+                    "costUsd": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "costProvenance": {
+                      "type": "string",
+                      "enum": [
+                        "reported",
+                        "estimated",
+                        "unknown"
+                      ]
+                    },
+                    "costNote": {
+                      "type": "string",
+                      "maxLength": 500
+                    }
+                  },
+                  "required": [
+                    "uncachedInputTokens",
+                    "cacheReadInputTokens",
+                    "cacheCreationInputTokens",
+                    "outputTokens",
+                    "reasoningOutputTokens",
+                    "reasoningIncludedInOutput",
+                    "costUsd",
+                    "costProvenance"
+                  ],
+                  "additionalProperties": false
+                },
+                "patchBytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "logRef": {
+                  "type": "string",
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "role",
+                "workerIndex",
+                "branchName",
+                "wallClockMs",
+                "exitCode",
+                "branchCheckPassed",
+                "claimedSuccess",
+                "usage",
+                "patchBytes"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "conflict": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "hasConflicts": {
+                    "type": "boolean"
+                  },
+                  "mergeTreeExitCode": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "baseSha": {
+                    "type": "string",
+                    "minLength": 7,
+                    "maxLength": 40
+                  },
+                  "branchOrder": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "mergedTreeOid": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{40,64}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1024
+                        },
+                        "category": {
+                          "type": "string",
+                          "enum": [
+                            "content",
+                            "modify/delete",
+                            "add/add",
+                            "rename/delete",
+                            "rename/rename",
+                            "directory/file",
+                            "other"
+                          ]
+                        },
+                        "isManifestOrLockfile": {
+                          "type": "boolean"
+                        },
+                        "message": {
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "betweenBranches": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "category",
+                        "isManifestOrLockfile",
+                        "message",
+                        "betweenBranches"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "categories": {
+                    "type": "object",
+                    "properties": {
+                      "content": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "modify/delete": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "add/add": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "rename/delete": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "rename/rename": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "directory/file": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "other": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "content",
+                      "modify/delete",
+                      "add/add",
+                      "rename/delete",
+                      "rename/rename",
+                      "directory/file",
+                      "other"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "manifestLockfileOnly": {
+                    "type": "boolean"
+                  },
+                  "pairwiseSummary": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "branchA": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "branchB": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "exitCode": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "conflictCount": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "manifestLockfileOnly": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "branchA",
+                        "branchB",
+                        "exitCode",
+                        "conflictCount",
+                        "manifestLockfileOnly"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "semanticConflict": {
+                    "type": "boolean"
+                  },
+                  "semanticConflictDetail": {
+                    "type": "string",
+                    "maxLength": 1000
+                  }
+                },
+                "required": [
+                  "hasConflicts",
+                  "mergeTreeExitCode",
+                  "baseSha",
+                  "branchOrder",
+                  "mergedTreeOid",
+                  "files",
+                  "categories",
+                  "manifestLockfileOnly",
+                  "pairwiseSummary",
+                  "semanticConflict"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "patchRef": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "errorMessage": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "synthetic",
+              "local-run",
+              "ci-verified",
+              "imported"
+            ]
+          }
+        },
+        "required": [
+          "trialId",
+          "taskId",
+          "repoId",
+          "coupling",
+          "configId",
+          "trialIndex",
+          "status",
+          "passed",
+          "verifierExitCode",
+          "verifierPassed",
+          "wallClockMs",
+          "totalUsage",
+          "subAgents",
+          "conflict",
+          "provenance"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pairedTasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "repoId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "coupling": {
+            "type": "string",
+            "enum": [
+              "disjoint",
+              "shared-interface",
+              "hotspot",
+              "refactor",
+              "read-heavy-audit"
+            ]
+          },
+          "baselineConfigId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "comparatorConfigId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "baselinePassRate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "comparatorPassRate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "passDelta": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "baselineMajorityPass": {
+            "type": "boolean"
+          },
+          "comparatorMajorityPass": {
+            "type": "boolean"
+          },
+          "baselineMedianMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "comparatorMedianMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "wallClockSpeedup": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tokenMultiplier": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "costMultiplier": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comparatorTextConflicts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "comparatorLockfileConflicts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "comparatorSemanticConflicts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "taskId",
+          "repoId",
+          "coupling",
+          "baselineConfigId",
+          "comparatorConfigId",
+          "baselinePassRate",
+          "comparatorPassRate",
+          "passDelta",
+          "baselineMajorityPass",
+          "comparatorMajorityPass",
+          "baselineMedianMs",
+          "comparatorMedianMs",
+          "wallClockSpeedup",
+          "tokenMultiplier",
+          "costMultiplier",
+          "comparatorTextConflicts",
+          "comparatorLockfileConflicts",
+          "comparatorSemanticConflicts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "aggregates": {
+      "type": "object",
+      "properties": {
+        "empiricalOnly": {
+          "type": "boolean"
+        },
+        "includesSynthetic": {
+          "type": "boolean"
+        },
+        "totalTasks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "repoClusterCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "underpowered": {
+          "type": "boolean"
+        },
+        "underpoweredReasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "n_lt_20",
+              "discordant_lt_10"
+            ]
+          }
+        },
+        "byConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "configId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "agentCount": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "strategy": {
+                "type": "string",
+                "enum": [
+                  "single",
+                  "parallel-worktrees",
+                  "sequential-handoff"
+                ]
+              },
+              "totalTrials": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "taskCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "resolvedTrials": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "taskMajorityPassCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "passRate": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "estimate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "lower": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "upper": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "confidence": {
+                        "type": "number",
+                        "const": 0.95
+                      },
+                      "n": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "k": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "estimate",
+                      "lower",
+                      "upper",
+                      "confidence",
+                      "n",
+                      "k"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "taskPassRate": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "estimate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "lower": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "upper": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "confidence": {
+                        "type": "number",
+                        "const": 0.95
+                      },
+                      "n": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "k": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "estimate",
+                      "lower",
+                      "upper",
+                      "confidence",
+                      "n",
+                      "k"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "medianWallClockMs": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "meanWallClockMs": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "totalTokens": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "totalUsage": {
+                "type": "object",
+                "properties": {
+                  "uncachedInputTokens": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "cacheReadInputTokens": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "cacheCreationInputTokens": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "outputTokens": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "reasoningOutputTokens": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "reasoningIncludedInOutput": {
+                    "type": "boolean"
+                  },
+                  "costUsd": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "costProvenance": {
+                    "type": "string",
+                    "enum": [
+                      "reported",
+                      "estimated",
+                      "unknown"
+                    ]
+                  },
+                  "costNote": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "uncachedInputTokens",
+                  "cacheReadInputTokens",
+                  "cacheCreationInputTokens",
+                  "outputTokens",
+                  "reasoningOutputTokens",
+                  "reasoningIncludedInOutput",
+                  "costUsd",
+                  "costProvenance"
+                ],
+                "additionalProperties": false
+              },
+              "costComplete": {
+                "type": "boolean"
+              },
+              "knownCostUsd": {
+                "type": "number",
+                "minimum": 0
+              },
+              "costUnknownTrialCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "costPerResolvedTaskUsd": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "textConflictRate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "lockfileConflictRate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "semanticConflictRate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "timeoutErrorRate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "statusBreakdown": {
+                "type": "object",
+                "properties": {
+                  "pass": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "fail": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "conflict": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "semantic-conflict": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "timeout": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "error": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "pass",
+                  "fail",
+                  "conflict",
+                  "semantic-conflict",
+                  "timeout",
+                  "error"
+                ],
+                "additionalProperties": false
+              },
+              "passK": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "k": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "n": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "passAtK": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "passPowK": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "k",
+                    "n",
+                    "passAtK",
+                    "passPowK"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "configId",
+              "label",
+              "agentCount",
+              "strategy",
+              "totalTrials",
+              "taskCount",
+              "resolvedTrials",
+              "taskMajorityPassCount",
+              "passRate",
+              "taskPassRate",
+              "medianWallClockMs",
+              "meanWallClockMs",
+              "totalTokens",
+              "totalUsage",
+              "costComplete",
+              "knownCostUsd",
+              "costUnknownTrialCount",
+              "costPerResolvedTaskUsd",
+              "textConflictRate",
+              "lockfileConflictRate",
+              "semanticConflictRate",
+              "timeoutErrorRate",
+              "statusBreakdown",
+              "passK"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "comparisonsVsBaseline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "baselineConfigId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "comparatorConfigId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "coupling": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "disjoint",
+                      "shared-interface",
+                      "hotspot",
+                      "refactor",
+                      "read-heavy-audit"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "const": "all"
+                  }
+                ]
+              },
+              "pairedTaskCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "repoClusterCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "passRateDelta": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "passRateDeltaCI": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "estimate": {
+                        "type": "number"
+                      },
+                      "lower": {
+                        "type": "number"
+                      },
+                      "upper": {
+                        "type": "number"
+                      },
+                      "confidence": {
+                        "type": "number",
+                        "const": 0.95
+                      },
+                      "iterations": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "seed": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4294967295
+                      },
+                      "bootstrapUnit": {
+                        "type": "string",
+                        "enum": [
+                          "task",
+                          "repo-cluster"
+                        ]
+                      },
+                      "clusterCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "estimate",
+                      "lower",
+                      "upper",
+                      "confidence",
+                      "iterations",
+                      "seed",
+                      "bootstrapUnit",
+                      "clusterCount"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "mcnemar": {
+                "type": "object",
+                "properties": {
+                  "concordantPass": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "singleOnlyPass": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "multiOnlyPass": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "concordantFail": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "discordantPairs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "exactP": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "midP": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "const": "exact-binomial"
+                  }
+                },
+                "required": [
+                  "concordantPass",
+                  "singleOnlyPass",
+                  "multiOnlyPass",
+                  "concordantFail",
+                  "discordantPairs",
+                  "exactP",
+                  "midP",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "wallClockSpeedup": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "wallClockDeltaWilcoxon": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "nTotal": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "nEffective": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "wPlus": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "wMinus": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "statistic": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "pValue": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "exact-permutation",
+                          "normal-approx"
+                        ]
+                      },
+                      "zeroHandling": {
+                        "type": "string",
+                        "const": "pratt"
+                      }
+                    },
+                    "required": [
+                      "nTotal",
+                      "nEffective",
+                      "wPlus",
+                      "wMinus",
+                      "statistic",
+                      "pValue",
+                      "method",
+                      "zeroHandling"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "tokenMultiplier": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "costMultiplier": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "underpowered": {
+                "type": "boolean"
+              },
+              "underpoweredReasons": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "n_lt_20",
+                    "discordant_lt_10"
+                  ]
+                }
+              },
+              "paretoTag": {
+                "type": "string",
+                "enum": [
+                  "multi-dominates",
+                  "trade-off",
+                  "single-dominates",
+                  "tied",
+                  "inconclusive"
+                ]
+              }
+            },
+            "required": [
+              "baselineConfigId",
+              "comparatorConfigId",
+              "coupling",
+              "pairedTaskCount",
+              "repoClusterCount",
+              "passRateDelta",
+              "passRateDeltaCI",
+              "mcnemar",
+              "wallClockSpeedup",
+              "wallClockDeltaWilcoxon",
+              "tokenMultiplier",
+              "costMultiplier",
+              "underpowered",
+              "underpoweredReasons",
+              "paretoTag"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "byCoupling": {
+          "type": "object",
+          "properties": {
+            "disjoint": {
+              "type": "object",
+              "properties": {
+                "taskCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "byConfig": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "configId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "agentCount": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "strategy": {
+                        "type": "string",
+                        "enum": [
+                          "single",
+                          "parallel-worktrees",
+                          "sequential-handoff"
+                        ]
+                      },
+                      "totalTrials": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "taskCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "resolvedTrials": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "taskMajorityPassCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "passRate": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "lower": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "upper": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "n": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "k": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "n",
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "taskPassRate": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "lower": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "upper": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "n": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "k": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "n",
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "medianWallClockMs": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "meanWallClockMs": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "totalTokens": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "totalUsage": {
+                        "type": "object",
+                        "properties": {
+                          "uncachedInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "cacheReadInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "cacheCreationInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "outputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "reasoningOutputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "reasoningIncludedInOutput": {
+                            "type": "boolean"
+                          },
+                          "costUsd": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "costProvenance": {
+                            "type": "string",
+                            "enum": [
+                              "reported",
+                              "estimated",
+                              "unknown"
+                            ]
+                          },
+                          "costNote": {
+                            "type": "string",
+                            "maxLength": 500
+                          }
+                        },
+                        "required": [
+                          "uncachedInputTokens",
+                          "cacheReadInputTokens",
+                          "cacheCreationInputTokens",
+                          "outputTokens",
+                          "reasoningOutputTokens",
+                          "reasoningIncludedInOutput",
+                          "costUsd",
+                          "costProvenance"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "costComplete": {
+                        "type": "boolean"
+                      },
+                      "knownCostUsd": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "costUnknownTrialCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "costPerResolvedTaskUsd": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "textConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "lockfileConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "semanticConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "timeoutErrorRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "statusBreakdown": {
+                        "type": "object",
+                        "properties": {
+                          "pass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "fail": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "conflict": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "semantic-conflict": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "timeout": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "error": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "pass",
+                          "fail",
+                          "conflict",
+                          "semantic-conflict",
+                          "timeout",
+                          "error"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "passK": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "n": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "passAtK": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "passPowK": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "n",
+                            "passAtK",
+                            "passPowK"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "configId",
+                      "label",
+                      "agentCount",
+                      "strategy",
+                      "totalTrials",
+                      "taskCount",
+                      "resolvedTrials",
+                      "taskMajorityPassCount",
+                      "passRate",
+                      "taskPassRate",
+                      "medianWallClockMs",
+                      "meanWallClockMs",
+                      "totalTokens",
+                      "totalUsage",
+                      "costComplete",
+                      "knownCostUsd",
+                      "costUnknownTrialCount",
+                      "costPerResolvedTaskUsd",
+                      "textConflictRate",
+                      "lockfileConflictRate",
+                      "semanticConflictRate",
+                      "timeoutErrorRate",
+                      "statusBreakdown",
+                      "passK"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "comparisonsVsBaseline": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "baselineConfigId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "comparatorConfigId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "coupling": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "disjoint",
+                              "shared-interface",
+                              "hotspot",
+                              "refactor",
+                              "read-heavy-audit"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "const": "all"
+                          }
+                        ]
+                      },
+                      "pairedTaskCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "repoClusterCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "passRateDelta": {
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "passRateDeltaCI": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number"
+                              },
+                              "lower": {
+                                "type": "number"
+                              },
+                              "upper": {
+                                "type": "number"
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "iterations": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4294967295
+                              },
+                              "bootstrapUnit": {
+                                "type": "string",
+                                "enum": [
+                                  "task",
+                                  "repo-cluster"
+                                ]
+                              },
+                              "clusterCount": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "iterations",
+                              "seed",
+                              "bootstrapUnit",
+                              "clusterCount"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "mcnemar": {
+                        "type": "object",
+                        "properties": {
+                          "concordantPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "singleOnlyPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "multiOnlyPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "concordantFail": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "discordantPairs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "exactP": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "midP": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "method": {
+                            "type": "string",
+                            "const": "exact-binomial"
+                          }
+                        },
+                        "required": [
+                          "concordantPass",
+                          "singleOnlyPass",
+                          "multiOnlyPass",
+                          "concordantFail",
+                          "discordantPairs",
+                          "exactP",
+                          "midP",
+                          "method"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "wallClockSpeedup": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "wallClockDeltaWilcoxon": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "nTotal": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "nEffective": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "wPlus": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "wMinus": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "statistic": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "pValue": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "method": {
+                                "type": "string",
+                                "enum": [
+                                  "exact-permutation",
+                                  "normal-approx"
+                                ]
+                              },
+                              "zeroHandling": {
+                                "type": "string",
+                                "const": "pratt"
+                              }
+                            },
+                            "required": [
+                              "nTotal",
+                              "nEffective",
+                              "wPlus",
+                              "wMinus",
+                              "statistic",
+                              "pValue",
+                              "method",
+                              "zeroHandling"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tokenMultiplier": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "costMultiplier": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "underpowered": {
+                        "type": "boolean"
+                      },
+                      "underpoweredReasons": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "n_lt_20",
+                            "discordant_lt_10"
+                          ]
+                        }
+                      },
+                      "paretoTag": {
+                        "type": "string",
+                        "enum": [
+                          "multi-dominates",
+                          "trade-off",
+                          "single-dominates",
+                          "tied",
+                          "inconclusive"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "baselineConfigId",
+                      "comparatorConfigId",
+                      "coupling",
+                      "pairedTaskCount",
+                      "repoClusterCount",
+                      "passRateDelta",
+                      "passRateDeltaCI",
+                      "mcnemar",
+                      "wallClockSpeedup",
+                      "wallClockDeltaWilcoxon",
+                      "tokenMultiplier",
+                      "costMultiplier",
+                      "underpowered",
+                      "underpoweredReasons",
+                      "paretoTag"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "taskCount",
+                "byConfig",
+                "comparisonsVsBaseline"
+              ],
+              "additionalProperties": false
+            },
+            "shared-interface": {
+              "type": "object",
+              "properties": {
+                "taskCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "byConfig": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "configId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "agentCount": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "strategy": {
+                        "type": "string",
+                        "enum": [
+                          "single",
+                          "parallel-worktrees",
+                          "sequential-handoff"
+                        ]
+                      },
+                      "totalTrials": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "taskCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "resolvedTrials": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "taskMajorityPassCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "passRate": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "lower": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "upper": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "n": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "k": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "n",
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "taskPassRate": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "lower": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "upper": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "n": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "k": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "n",
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "medianWallClockMs": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "meanWallClockMs": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "totalTokens": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "totalUsage": {
+                        "type": "object",
+                        "properties": {
+                          "uncachedInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "cacheReadInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "cacheCreationInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "outputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "reasoningOutputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "reasoningIncludedInOutput": {
+                            "type": "boolean"
+                          },
+                          "costUsd": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "costProvenance": {
+                            "type": "string",
+                            "enum": [
+                              "reported",
+                              "estimated",
+                              "unknown"
+                            ]
+                          },
+                          "costNote": {
+                            "type": "string",
+                            "maxLength": 500
+                          }
+                        },
+                        "required": [
+                          "uncachedInputTokens",
+                          "cacheReadInputTokens",
+                          "cacheCreationInputTokens",
+                          "outputTokens",
+                          "reasoningOutputTokens",
+                          "reasoningIncludedInOutput",
+                          "costUsd",
+                          "costProvenance"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "costComplete": {
+                        "type": "boolean"
+                      },
+                      "knownCostUsd": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "costUnknownTrialCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "costPerResolvedTaskUsd": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "textConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "lockfileConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "semanticConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "timeoutErrorRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "statusBreakdown": {
+                        "type": "object",
+                        "properties": {
+                          "pass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "fail": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "conflict": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "semantic-conflict": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "timeout": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "error": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "pass",
+                          "fail",
+                          "conflict",
+                          "semantic-conflict",
+                          "timeout",
+                          "error"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "passK": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "n": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "passAtK": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "passPowK": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "n",
+                            "passAtK",
+                            "passPowK"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "configId",
+                      "label",
+                      "agentCount",
+                      "strategy",
+                      "totalTrials",
+                      "taskCount",
+                      "resolvedTrials",
+                      "taskMajorityPassCount",
+                      "passRate",
+                      "taskPassRate",
+                      "medianWallClockMs",
+                      "meanWallClockMs",
+                      "totalTokens",
+                      "totalUsage",
+                      "costComplete",
+                      "knownCostUsd",
+                      "costUnknownTrialCount",
+                      "costPerResolvedTaskUsd",
+                      "textConflictRate",
+                      "lockfileConflictRate",
+                      "semanticConflictRate",
+                      "timeoutErrorRate",
+                      "statusBreakdown",
+                      "passK"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "comparisonsVsBaseline": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "baselineConfigId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "comparatorConfigId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "coupling": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "disjoint",
+                              "shared-interface",
+                              "hotspot",
+                              "refactor",
+                              "read-heavy-audit"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "const": "all"
+                          }
+                        ]
+                      },
+                      "pairedTaskCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "repoClusterCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "passRateDelta": {
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "passRateDeltaCI": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number"
+                              },
+                              "lower": {
+                                "type": "number"
+                              },
+                              "upper": {
+                                "type": "number"
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "iterations": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4294967295
+                              },
+                              "bootstrapUnit": {
+                                "type": "string",
+                                "enum": [
+                                  "task",
+                                  "repo-cluster"
+                                ]
+                              },
+                              "clusterCount": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "iterations",
+                              "seed",
+                              "bootstrapUnit",
+                              "clusterCount"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "mcnemar": {
+                        "type": "object",
+                        "properties": {
+                          "concordantPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "singleOnlyPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "multiOnlyPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "concordantFail": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "discordantPairs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "exactP": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "midP": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "method": {
+                            "type": "string",
+                            "const": "exact-binomial"
+                          }
+                        },
+                        "required": [
+                          "concordantPass",
+                          "singleOnlyPass",
+                          "multiOnlyPass",
+                          "concordantFail",
+                          "discordantPairs",
+                          "exactP",
+                          "midP",
+                          "method"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "wallClockSpeedup": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "wallClockDeltaWilcoxon": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "nTotal": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "nEffective": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "wPlus": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "wMinus": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "statistic": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "pValue": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "method": {
+                                "type": "string",
+                                "enum": [
+                                  "exact-permutation",
+                                  "normal-approx"
+                                ]
+                              },
+                              "zeroHandling": {
+                                "type": "string",
+                                "const": "pratt"
+                              }
+                            },
+                            "required": [
+                              "nTotal",
+                              "nEffective",
+                              "wPlus",
+                              "wMinus",
+                              "statistic",
+                              "pValue",
+                              "method",
+                              "zeroHandling"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tokenMultiplier": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "costMultiplier": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "underpowered": {
+                        "type": "boolean"
+                      },
+                      "underpoweredReasons": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "n_lt_20",
+                            "discordant_lt_10"
+                          ]
+                        }
+                      },
+                      "paretoTag": {
+                        "type": "string",
+                        "enum": [
+                          "multi-dominates",
+                          "trade-off",
+                          "single-dominates",
+                          "tied",
+                          "inconclusive"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "baselineConfigId",
+                      "comparatorConfigId",
+                      "coupling",
+                      "pairedTaskCount",
+                      "repoClusterCount",
+                      "passRateDelta",
+                      "passRateDeltaCI",
+                      "mcnemar",
+                      "wallClockSpeedup",
+                      "wallClockDeltaWilcoxon",
+                      "tokenMultiplier",
+                      "costMultiplier",
+                      "underpowered",
+                      "underpoweredReasons",
+                      "paretoTag"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "taskCount",
+                "byConfig",
+                "comparisonsVsBaseline"
+              ],
+              "additionalProperties": false
+            },
+            "hotspot": {
+              "type": "object",
+              "properties": {
+                "taskCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "byConfig": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "configId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "agentCount": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "strategy": {
+                        "type": "string",
+                        "enum": [
+                          "single",
+                          "parallel-worktrees",
+                          "sequential-handoff"
+                        ]
+                      },
+                      "totalTrials": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "taskCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "resolvedTrials": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "taskMajorityPassCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "passRate": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "lower": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "upper": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "n": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "k": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "n",
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "taskPassRate": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "lower": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "upper": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "n": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "k": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "n",
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "medianWallClockMs": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "meanWallClockMs": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "totalTokens": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "totalUsage": {
+                        "type": "object",
+                        "properties": {
+                          "uncachedInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "cacheReadInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "cacheCreationInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "outputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "reasoningOutputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "reasoningIncludedInOutput": {
+                            "type": "boolean"
+                          },
+                          "costUsd": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "costProvenance": {
+                            "type": "string",
+                            "enum": [
+                              "reported",
+                              "estimated",
+                              "unknown"
+                            ]
+                          },
+                          "costNote": {
+                            "type": "string",
+                            "maxLength": 500
+                          }
+                        },
+                        "required": [
+                          "uncachedInputTokens",
+                          "cacheReadInputTokens",
+                          "cacheCreationInputTokens",
+                          "outputTokens",
+                          "reasoningOutputTokens",
+                          "reasoningIncludedInOutput",
+                          "costUsd",
+                          "costProvenance"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "costComplete": {
+                        "type": "boolean"
+                      },
+                      "knownCostUsd": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "costUnknownTrialCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "costPerResolvedTaskUsd": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "textConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "lockfileConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "semanticConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "timeoutErrorRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "statusBreakdown": {
+                        "type": "object",
+                        "properties": {
+                          "pass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "fail": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "conflict": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "semantic-conflict": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "timeout": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "error": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "pass",
+                          "fail",
+                          "conflict",
+                          "semantic-conflict",
+                          "timeout",
+                          "error"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "passK": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "n": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "passAtK": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "passPowK": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "n",
+                            "passAtK",
+                            "passPowK"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "configId",
+                      "label",
+                      "agentCount",
+                      "strategy",
+                      "totalTrials",
+                      "taskCount",
+                      "resolvedTrials",
+                      "taskMajorityPassCount",
+                      "passRate",
+                      "taskPassRate",
+                      "medianWallClockMs",
+                      "meanWallClockMs",
+                      "totalTokens",
+                      "totalUsage",
+                      "costComplete",
+                      "knownCostUsd",
+                      "costUnknownTrialCount",
+                      "costPerResolvedTaskUsd",
+                      "textConflictRate",
+                      "lockfileConflictRate",
+                      "semanticConflictRate",
+                      "timeoutErrorRate",
+                      "statusBreakdown",
+                      "passK"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "comparisonsVsBaseline": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "baselineConfigId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "comparatorConfigId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "coupling": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "disjoint",
+                              "shared-interface",
+                              "hotspot",
+                              "refactor",
+                              "read-heavy-audit"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "const": "all"
+                          }
+                        ]
+                      },
+                      "pairedTaskCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "repoClusterCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "passRateDelta": {
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "passRateDeltaCI": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number"
+                              },
+                              "lower": {
+                                "type": "number"
+                              },
+                              "upper": {
+                                "type": "number"
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "iterations": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4294967295
+                              },
+                              "bootstrapUnit": {
+                                "type": "string",
+                                "enum": [
+                                  "task",
+                                  "repo-cluster"
+                                ]
+                              },
+                              "clusterCount": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "iterations",
+                              "seed",
+                              "bootstrapUnit",
+                              "clusterCount"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "mcnemar": {
+                        "type": "object",
+                        "properties": {
+                          "concordantPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "singleOnlyPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "multiOnlyPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "concordantFail": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "discordantPairs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "exactP": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "midP": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "method": {
+                            "type": "string",
+                            "const": "exact-binomial"
+                          }
+                        },
+                        "required": [
+                          "concordantPass",
+                          "singleOnlyPass",
+                          "multiOnlyPass",
+                          "concordantFail",
+                          "discordantPairs",
+                          "exactP",
+                          "midP",
+                          "method"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "wallClockSpeedup": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "wallClockDeltaWilcoxon": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "nTotal": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "nEffective": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "wPlus": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "wMinus": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "statistic": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "pValue": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "method": {
+                                "type": "string",
+                                "enum": [
+                                  "exact-permutation",
+                                  "normal-approx"
+                                ]
+                              },
+                              "zeroHandling": {
+                                "type": "string",
+                                "const": "pratt"
+                              }
+                            },
+                            "required": [
+                              "nTotal",
+                              "nEffective",
+                              "wPlus",
+                              "wMinus",
+                              "statistic",
+                              "pValue",
+                              "method",
+                              "zeroHandling"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tokenMultiplier": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "costMultiplier": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "underpowered": {
+                        "type": "boolean"
+                      },
+                      "underpoweredReasons": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "n_lt_20",
+                            "discordant_lt_10"
+                          ]
+                        }
+                      },
+                      "paretoTag": {
+                        "type": "string",
+                        "enum": [
+                          "multi-dominates",
+                          "trade-off",
+                          "single-dominates",
+                          "tied",
+                          "inconclusive"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "baselineConfigId",
+                      "comparatorConfigId",
+                      "coupling",
+                      "pairedTaskCount",
+                      "repoClusterCount",
+                      "passRateDelta",
+                      "passRateDeltaCI",
+                      "mcnemar",
+                      "wallClockSpeedup",
+                      "wallClockDeltaWilcoxon",
+                      "tokenMultiplier",
+                      "costMultiplier",
+                      "underpowered",
+                      "underpoweredReasons",
+                      "paretoTag"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "taskCount",
+                "byConfig",
+                "comparisonsVsBaseline"
+              ],
+              "additionalProperties": false
+            },
+            "refactor": {
+              "type": "object",
+              "properties": {
+                "taskCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "byConfig": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "configId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "agentCount": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "strategy": {
+                        "type": "string",
+                        "enum": [
+                          "single",
+                          "parallel-worktrees",
+                          "sequential-handoff"
+                        ]
+                      },
+                      "totalTrials": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "taskCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "resolvedTrials": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "taskMajorityPassCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "passRate": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "lower": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "upper": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "n": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "k": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "n",
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "taskPassRate": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "lower": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "upper": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "n": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "k": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "n",
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "medianWallClockMs": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "meanWallClockMs": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "totalTokens": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "totalUsage": {
+                        "type": "object",
+                        "properties": {
+                          "uncachedInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "cacheReadInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "cacheCreationInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "outputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "reasoningOutputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "reasoningIncludedInOutput": {
+                            "type": "boolean"
+                          },
+                          "costUsd": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "costProvenance": {
+                            "type": "string",
+                            "enum": [
+                              "reported",
+                              "estimated",
+                              "unknown"
+                            ]
+                          },
+                          "costNote": {
+                            "type": "string",
+                            "maxLength": 500
+                          }
+                        },
+                        "required": [
+                          "uncachedInputTokens",
+                          "cacheReadInputTokens",
+                          "cacheCreationInputTokens",
+                          "outputTokens",
+                          "reasoningOutputTokens",
+                          "reasoningIncludedInOutput",
+                          "costUsd",
+                          "costProvenance"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "costComplete": {
+                        "type": "boolean"
+                      },
+                      "knownCostUsd": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "costUnknownTrialCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "costPerResolvedTaskUsd": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "textConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "lockfileConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "semanticConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "timeoutErrorRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "statusBreakdown": {
+                        "type": "object",
+                        "properties": {
+                          "pass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "fail": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "conflict": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "semantic-conflict": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "timeout": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "error": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "pass",
+                          "fail",
+                          "conflict",
+                          "semantic-conflict",
+                          "timeout",
+                          "error"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "passK": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "n": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "passAtK": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "passPowK": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "n",
+                            "passAtK",
+                            "passPowK"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "configId",
+                      "label",
+                      "agentCount",
+                      "strategy",
+                      "totalTrials",
+                      "taskCount",
+                      "resolvedTrials",
+                      "taskMajorityPassCount",
+                      "passRate",
+                      "taskPassRate",
+                      "medianWallClockMs",
+                      "meanWallClockMs",
+                      "totalTokens",
+                      "totalUsage",
+                      "costComplete",
+                      "knownCostUsd",
+                      "costUnknownTrialCount",
+                      "costPerResolvedTaskUsd",
+                      "textConflictRate",
+                      "lockfileConflictRate",
+                      "semanticConflictRate",
+                      "timeoutErrorRate",
+                      "statusBreakdown",
+                      "passK"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "comparisonsVsBaseline": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "baselineConfigId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "comparatorConfigId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "coupling": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "disjoint",
+                              "shared-interface",
+                              "hotspot",
+                              "refactor",
+                              "read-heavy-audit"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "const": "all"
+                          }
+                        ]
+                      },
+                      "pairedTaskCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "repoClusterCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "passRateDelta": {
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "passRateDeltaCI": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number"
+                              },
+                              "lower": {
+                                "type": "number"
+                              },
+                              "upper": {
+                                "type": "number"
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "iterations": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4294967295
+                              },
+                              "bootstrapUnit": {
+                                "type": "string",
+                                "enum": [
+                                  "task",
+                                  "repo-cluster"
+                                ]
+                              },
+                              "clusterCount": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "iterations",
+                              "seed",
+                              "bootstrapUnit",
+                              "clusterCount"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "mcnemar": {
+                        "type": "object",
+                        "properties": {
+                          "concordantPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "singleOnlyPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "multiOnlyPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "concordantFail": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "discordantPairs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "exactP": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "midP": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "method": {
+                            "type": "string",
+                            "const": "exact-binomial"
+                          }
+                        },
+                        "required": [
+                          "concordantPass",
+                          "singleOnlyPass",
+                          "multiOnlyPass",
+                          "concordantFail",
+                          "discordantPairs",
+                          "exactP",
+                          "midP",
+                          "method"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "wallClockSpeedup": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "wallClockDeltaWilcoxon": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "nTotal": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "nEffective": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "wPlus": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "wMinus": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "statistic": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "pValue": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "method": {
+                                "type": "string",
+                                "enum": [
+                                  "exact-permutation",
+                                  "normal-approx"
+                                ]
+                              },
+                              "zeroHandling": {
+                                "type": "string",
+                                "const": "pratt"
+                              }
+                            },
+                            "required": [
+                              "nTotal",
+                              "nEffective",
+                              "wPlus",
+                              "wMinus",
+                              "statistic",
+                              "pValue",
+                              "method",
+                              "zeroHandling"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tokenMultiplier": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "costMultiplier": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "underpowered": {
+                        "type": "boolean"
+                      },
+                      "underpoweredReasons": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "n_lt_20",
+                            "discordant_lt_10"
+                          ]
+                        }
+                      },
+                      "paretoTag": {
+                        "type": "string",
+                        "enum": [
+                          "multi-dominates",
+                          "trade-off",
+                          "single-dominates",
+                          "tied",
+                          "inconclusive"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "baselineConfigId",
+                      "comparatorConfigId",
+                      "coupling",
+                      "pairedTaskCount",
+                      "repoClusterCount",
+                      "passRateDelta",
+                      "passRateDeltaCI",
+                      "mcnemar",
+                      "wallClockSpeedup",
+                      "wallClockDeltaWilcoxon",
+                      "tokenMultiplier",
+                      "costMultiplier",
+                      "underpowered",
+                      "underpoweredReasons",
+                      "paretoTag"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "taskCount",
+                "byConfig",
+                "comparisonsVsBaseline"
+              ],
+              "additionalProperties": false
+            },
+            "read-heavy-audit": {
+              "type": "object",
+              "properties": {
+                "taskCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "byConfig": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "configId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "agentCount": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "strategy": {
+                        "type": "string",
+                        "enum": [
+                          "single",
+                          "parallel-worktrees",
+                          "sequential-handoff"
+                        ]
+                      },
+                      "totalTrials": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "taskCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "resolvedTrials": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "taskMajorityPassCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "passRate": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "lower": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "upper": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "n": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "k": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "n",
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "taskPassRate": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "lower": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "upper": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "n": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "k": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "n",
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "medianWallClockMs": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "meanWallClockMs": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "totalTokens": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "totalUsage": {
+                        "type": "object",
+                        "properties": {
+                          "uncachedInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "cacheReadInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "cacheCreationInputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "outputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "reasoningOutputTokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "reasoningIncludedInOutput": {
+                            "type": "boolean"
+                          },
+                          "costUsd": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "costProvenance": {
+                            "type": "string",
+                            "enum": [
+                              "reported",
+                              "estimated",
+                              "unknown"
+                            ]
+                          },
+                          "costNote": {
+                            "type": "string",
+                            "maxLength": 500
+                          }
+                        },
+                        "required": [
+                          "uncachedInputTokens",
+                          "cacheReadInputTokens",
+                          "cacheCreationInputTokens",
+                          "outputTokens",
+                          "reasoningOutputTokens",
+                          "reasoningIncludedInOutput",
+                          "costUsd",
+                          "costProvenance"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "costComplete": {
+                        "type": "boolean"
+                      },
+                      "knownCostUsd": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "costUnknownTrialCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "costPerResolvedTaskUsd": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "textConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "lockfileConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "semanticConflictRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "timeoutErrorRate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "statusBreakdown": {
+                        "type": "object",
+                        "properties": {
+                          "pass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "fail": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "conflict": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "semantic-conflict": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "timeout": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "error": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "pass",
+                          "fail",
+                          "conflict",
+                          "semantic-conflict",
+                          "timeout",
+                          "error"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "passK": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "n": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "passAtK": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "passPowK": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "n",
+                            "passAtK",
+                            "passPowK"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "configId",
+                      "label",
+                      "agentCount",
+                      "strategy",
+                      "totalTrials",
+                      "taskCount",
+                      "resolvedTrials",
+                      "taskMajorityPassCount",
+                      "passRate",
+                      "taskPassRate",
+                      "medianWallClockMs",
+                      "meanWallClockMs",
+                      "totalTokens",
+                      "totalUsage",
+                      "costComplete",
+                      "knownCostUsd",
+                      "costUnknownTrialCount",
+                      "costPerResolvedTaskUsd",
+                      "textConflictRate",
+                      "lockfileConflictRate",
+                      "semanticConflictRate",
+                      "timeoutErrorRate",
+                      "statusBreakdown",
+                      "passK"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "comparisonsVsBaseline": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "baselineConfigId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "comparatorConfigId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "coupling": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "disjoint",
+                              "shared-interface",
+                              "hotspot",
+                              "refactor",
+                              "read-heavy-audit"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "const": "all"
+                          }
+                        ]
+                      },
+                      "pairedTaskCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "repoClusterCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "passRateDelta": {
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "passRateDeltaCI": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "estimate": {
+                                "type": "number"
+                              },
+                              "lower": {
+                                "type": "number"
+                              },
+                              "upper": {
+                                "type": "number"
+                              },
+                              "confidence": {
+                                "type": "number",
+                                "const": 0.95
+                              },
+                              "iterations": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4294967295
+                              },
+                              "bootstrapUnit": {
+                                "type": "string",
+                                "enum": [
+                                  "task",
+                                  "repo-cluster"
+                                ]
+                              },
+                              "clusterCount": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "estimate",
+                              "lower",
+                              "upper",
+                              "confidence",
+                              "iterations",
+                              "seed",
+                              "bootstrapUnit",
+                              "clusterCount"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "mcnemar": {
+                        "type": "object",
+                        "properties": {
+                          "concordantPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "singleOnlyPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "multiOnlyPass": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "concordantFail": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "discordantPairs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "exactP": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "midP": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "method": {
+                            "type": "string",
+                            "const": "exact-binomial"
+                          }
+                        },
+                        "required": [
+                          "concordantPass",
+                          "singleOnlyPass",
+                          "multiOnlyPass",
+                          "concordantFail",
+                          "discordantPairs",
+                          "exactP",
+                          "midP",
+                          "method"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "wallClockSpeedup": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "wallClockDeltaWilcoxon": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "nTotal": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "nEffective": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "wPlus": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "wMinus": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "statistic": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "pValue": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "method": {
+                                "type": "string",
+                                "enum": [
+                                  "exact-permutation",
+                                  "normal-approx"
+                                ]
+                              },
+                              "zeroHandling": {
+                                "type": "string",
+                                "const": "pratt"
+                              }
+                            },
+                            "required": [
+                              "nTotal",
+                              "nEffective",
+                              "wPlus",
+                              "wMinus",
+                              "statistic",
+                              "pValue",
+                              "method",
+                              "zeroHandling"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tokenMultiplier": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "costMultiplier": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "underpowered": {
+                        "type": "boolean"
+                      },
+                      "underpoweredReasons": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "n_lt_20",
+                            "discordant_lt_10"
+                          ]
+                        }
+                      },
+                      "paretoTag": {
+                        "type": "string",
+                        "enum": [
+                          "multi-dominates",
+                          "trade-off",
+                          "single-dominates",
+                          "tied",
+                          "inconclusive"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "baselineConfigId",
+                      "comparatorConfigId",
+                      "coupling",
+                      "pairedTaskCount",
+                      "repoClusterCount",
+                      "passRateDelta",
+                      "passRateDeltaCI",
+                      "mcnemar",
+                      "wallClockSpeedup",
+                      "wallClockDeltaWilcoxon",
+                      "tokenMultiplier",
+                      "costMultiplier",
+                      "underpowered",
+                      "underpoweredReasons",
+                      "paretoTag"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "taskCount",
+                "byConfig",
+                "comparisonsVsBaseline"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "disjoint",
+            "shared-interface",
+            "hotspot",
+            "refactor",
+            "read-heavy-audit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "empiricalOnly",
+        "includesSynthetic",
+        "totalTasks",
+        "repoClusterCount",
+        "underpowered",
+        "underpoweredReasons",
+        "byConfig",
+        "comparisonsVsBaseline",
+        "byCoupling"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "suite",
+    "provenance",
+    "syntheticNotice",
+    "manifest",
+    "configs",
+    "tasks",
+    "trials",
+    "pairedTasks",
+    "aggregates"
+  ],
+  "additionalProperties": false
+}

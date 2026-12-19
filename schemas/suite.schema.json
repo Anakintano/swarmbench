@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vitronium.github.io/swarmbench/schemas/suite.schema.json",
+  "title": "swarmbench SuiteSpec",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "description": {
+      "default": "",
+      "type": "string",
+      "maxLength": 4000
+    },
+    "fairnessMode": {
+      "type": "string",
+      "enum": [
+        "budget-matched",
+        "unconstrained",
+        "oracle-decomposition"
+      ]
+    },
+    "baselineConfigId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "trialsPerTask": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "seed": {
+      "default": 20261219,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "tasks": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      }
+    },
+    "configs": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "single",
+              "parallel-worktrees",
+              "sequential-handoff"
+            ]
+          },
+          "agentCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "adapter": {
+            "type": "string",
+            "enum": [
+              "fixture",
+              "command"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "command": {
+            "type": "object",
+            "properties": {
+              "bin": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "args": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 4096
+                }
+              },
+              "timeoutSec": {
+                "default": 300,
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 3600
+              },
+              "usageParser": {
+                "default": "none",
+                "type": "string",
+                "enum": [
+                  "claude",
+                  "codex",
+                  "gemini",
+                  "aider",
+                  "generic",
+                  "none"
+                ]
+              },
+              "envAllowlist": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "maxOutputBytes": {
+                "default": 16777216,
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 134217728
+              }
+            },
+            "required": [
+              "bin",
+              "args",
+              "timeoutSec",
+              "usageParser",
+              "envAllowlist",
+              "maxOutputBytes"
+            ],
+            "additionalProperties": false
+          },
+          "fixture": {
+            "type": "object",
+            "properties": {
+              "scriptFile": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "required": [
+              "scriptFile"
+            ],
+            "additionalProperties": false
+          },
+          "tokenBudget": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "wallClockBudgetSec": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "strategy",
+          "agentCount",
+          "adapter",
+          "model",
+          "provider"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pricingFile": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "description",
+    "fairnessMode",
+    "baselineConfigId",
+    "trialsPerTask",
+    "seed",
+    "tasks",
+    "configs"
+  ],
+  "additionalProperties": false
+}

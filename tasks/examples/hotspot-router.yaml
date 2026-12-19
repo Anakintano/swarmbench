@@ -1,0 +1,73 @@
+# Template task specification. Replace `repoPath` and `baseCommit` with your target repository.
+# Schema: Draft 2020-12 (TaskSpecSchema v1.0.0), parsed strictly as YAML 1.2 core schema.
+schemaVersion: "1.0.0"
+id: "hotspot-router"
+title: "Add rate-limit headers, request timing, and health bypass to router"
+repoId: "edge-http-router"
+repoPath: "./repos/edge-http-router"
+baseCommit: "0000000000000000000000000000000000000000"
+coupling: "hotspot"
+difficulty: "hard"
+language: "typescript"
+prompt: |
+  Update the central request pipeline in `src/router.ts` to support three behaviors together:
+  1. Attach `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers on throttled routes, returning
+     HTTP `429` with `Retry-After` when the caller exceeds the configured window limit.
+  2. Measure handler duration with `performance.now()` and emit a `Server-Timing: app;dur=<ms>`
+     header with one decimal place on every response.
+  3. Bypass rate limiting and auth checks for `GET /healthz`, returning `200` with
+     `{"status":"ok"}` while still recording `Server-Timing`.
+  Keep middleware ordering deterministic and add regression tests in `tests/router.test.ts`.
+# Optional hints used ONLY when fairnessMode is "oracle-decomposition".
+subtasks:
+  - id: "rate-limit-headers"
+    title: "Add rate-limit enforcement and headers in router"
+    prompt: |
+      Update `src/router.ts` to enforce the per-client window limit and attach
+      `X-RateLimit-Remaining`, `X-RateLimit-Reset`, and `Retry-After` headers.
+    targetPaths:
+      - "src/router.ts"
+      - "tests/router.test.ts"
+    branchCheck:
+      command: "npm"
+      args: ["test", "--", "--run", "tests/router.test.ts"]
+      timeoutSec: 120
+      envAllowlist: []
+      expectedExitCode: 0
+  - id: "request-timing"
+    title: "Emit Server-Timing header from router"
+    prompt: |
+      Measure request duration in `src/router.ts` using `performance.now()` and set the
+      `Server-Timing: app;dur=<ms>` response header on every response.
+    targetPaths:
+      - "src/router.ts"
+      - "tests/router.test.ts"
+    branchCheck:
+      command: "npm"
+      args: ["test", "--", "--run", "tests/router.test.ts"]
+      timeoutSec: 120
+      envAllowlist: []
+      expectedExitCode: 0
+  - id: "health-bypass"
+    title: "Bypass auth and rate limiting for GET /healthz"
+    prompt: |
+      Add an early route match in `src/router.ts` for `GET /healthz` returning `200` JSON
+      `{"status":"ok"}` while skipping auth and rate-limit middleware.
+    targetPaths:
+      - "src/router.ts"
+      - "tests/router.test.ts"
+    branchCheck:
+      command: "npm"
+      args: ["test", "--", "--run", "tests/router.test.ts"]
+      timeoutSec: 120
+      envAllowlist: []
+      expectedExitCode: 0
+verifier:
+  command: "npm"
+  args: ["test", "--", "--run"]
+  timeoutSec: 240
+  envAllowlist: []
+  expectedExitCode: 0
+metadata:
+  expectedTouchFiles: 2
+  description: "Template task. Replace repoPath and baseCommit with your target repository."

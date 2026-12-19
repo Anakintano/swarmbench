@@ -1,0 +1,73 @@
+name: Benchmark task proposal
+description: Propose a reproducible YAML benchmark task for single-agent vs multi-agent evaluation.
+labels: ["task", "benchmark"]
+body:
+  - type: input
+    id: task_id
+    attributes:
+      label: Proposed Task ID
+      description: Matches ^[a-z0-9][a-z0-9._-]{1,63}$
+      placeholder: "shared-interface-http-retries"
+    validations:
+      required: true
+
+  - type: input
+    id: repo_commit
+    attributes:
+      label: Repository and Base Commit
+      description: Public repo URL or repoId, plus exact 7-40 char hex baseCommit SHA.
+      placeholder: "repo-id @ 0123456789abcdef..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: coupling
+    attributes:
+      label: Coupling Tag
+      options:
+        - disjoint
+        - shared-interface
+        - hotspot
+        - refactor
+        - read-heavy-audit
+    validations:
+      required: true
+
+  - type: dropdown
+    id: fairness_mode
+    attributes:
+      label: Fairness Mode
+      options:
+        - budget-matched
+        - unconstrained
+        - oracle-decomposition
+    validations:
+      required: true
+
+  - type: textarea
+    id: verifier
+    attributes:
+      label: Deterministic Verifier
+      description: Executable command + argv array (no shell strings), timeout, and expected exit code.
+    validations:
+      required: true
+
+  - type: textarea
+    id: justification
+    attributes:
+      label: Why This Task Matters
+      description: What coupling failure mode or speedup hypothesis does this task test?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Reproducibility Checklist
+      options:
+        - label: Uses a deterministic verifier (no LLM-as-a-judge primary outcome).
+          required: true
+        - label: Does not require secrets or unpinned external network state.
+          required: true
+        - label: Discloses whether subtasks/hints are oracle-decomposition only.
+          required: true

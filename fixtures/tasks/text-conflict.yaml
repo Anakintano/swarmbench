@@ -1,0 +1,22 @@
+# Offline fixture task: git text conflict scenario.
+# Replace `baseCommit` after initializing a git repo from `fixtures/base-repo`.
+schemaVersion: "1.0.0"
+id: "fixture-text-conflict"
+title: "Update router maxRequests threshold"
+repoId: "fixture-repo"
+repoPath: "./repo"
+baseCommit: "0000000000000000000000000000000000000000"
+coupling: "hotspot"
+difficulty: "medium"
+language: "javascript"
+prompt: |
+  Update `maxRequests` in `src/router.js` to 60 requests per window.
+verifier:
+  command: "node"
+  args: ["verify.mjs", "conflict"]
+  timeoutSec: 30
+  envAllowlist: []
+  expectedExitCode: 0
+metadata:
+  expectedTouchFiles: 1
+  description: "Offline fixture demonstrating a content merge conflict on src/router.js."

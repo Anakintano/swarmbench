@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+    <rect width="1200" height="675" fill="#f6f8fa"/>
+    <rect x="0" y="0" width="1200" height="5" fill="#111418"/>
+
+    
+    <g transform="translate(48,34)">
+      <rect x="0" y="0" width="8.64" height="8.64" fill="none" stroke="#111418" stroke-width="2"/>
+      <rect x="12" y="0" width="8.64" height="8.64" fill="none" stroke="#111418" stroke-width="2"/>
+      <rect x="0" y="12" width="8.64" height="8.64" fill="none" stroke="#111418" stroke-width="2"/>
+      <rect x="12" y="12" width="8.64" height="8.64" fill="#0d6166" stroke="#0d6166" stroke-width="2"/>
+    </g>
+  
+    <text x="82" y="52" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="15" font-weight="600" fill="#111418">swarmbench</text>
+    <text x="1152" y="52" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#57606a">Pareto Scatter · Cost Multiplier vs Pass-Rate Delta</text>
+
+    <text x="48" y="96" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="30" font-weight="600" fill="#111418" letter-spacing="-0.02em">More agents spend more tokens; only some slices gain pass rate</text>
+
+    <rect x="48" y="122" width="1104" height="472" rx="4" fill="#ffffff" stroke="#c8d1da" stroke-width="1.2"/>
+    <rect x="134" y="158" width="970" height="346" fill="none" stroke="#c8d1da" stroke-width="1"/>
+    
+    
+      <line x1="134" y1="158" x2="134" y2="504" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+      <text x="134" y="526" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">0.5&#xD7;</text>
+    
+      <line x1="272.57142857142856" y1="158" x2="272.57142857142856" y2="504" stroke="#8c97a4" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="272.57142857142856" y="526" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">1.0&#xD7;</text>
+    
+      <line x1="411.1428571428571" y1="158" x2="411.1428571428571" y2="504" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+      <text x="411.1428571428571" y="526" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">1.5&#xD7;</text>
+    
+      <line x1="549.7142857142857" y1="158" x2="549.7142857142857" y2="504" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+      <text x="549.7142857142857" y="526" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">2.0&#xD7;</text>
+    
+      <line x1="688.2857142857142" y1="158" x2="688.2857142857142" y2="504" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+      <text x="688.2857142857142" y="526" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">2.5&#xD7;</text>
+    
+      <line x1="826.8571428571429" y1="158" x2="826.8571428571429" y2="504" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+      <text x="826.8571428571429" y="526" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">3.0&#xD7;</text>
+    
+      <line x1="965.4285714285713" y1="158" x2="965.4285714285713" y2="504" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+      <text x="965.4285714285713" y="526" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">3.5&#xD7;</text>
+    
+      <line x1="1104" y1="158" x2="1104" y2="504" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+      <text x="1104" y="526" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">4.0&#xD7;</text>
+    
+    
+      <line x1="134" y1="472.54545454545456" x2="1104" y2="472.54545454545456" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+      <text x="122" y="476.54545454545456" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">−60 pp</text>
+    
+      <line x1="134" y1="409.6363636363636" x2="1104" y2="409.6363636363636" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+      <text x="122" y="413.6363636363636" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">−40 pp</text>
+    
+      <line x1="134" y1="346.72727272727275" x2="1104" y2="346.72727272727275" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+      <text x="122" y="350.72727272727275" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">−20 pp</text>
+    
+      <line x1="134" y1="283.8181818181818" x2="1104" y2="283.8181818181818" stroke="#8c97a4" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="122" y="287.8181818181818" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">0 pp</text>
+    
+      <line x1="134" y1="220.90909090909088" x2="1104" y2="220.90909090909088" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+      <text x="122" y="224.90909090909088" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">+20 pp</text>
+    
+      <line x1="134" y1="158" x2="1104" y2="158" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+      <text x="122" y="162" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#57606a">+40 pp</text>
+    
+  
+    
+    <text x="260.57142857142856" y="178" text-anchor="end" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="11.5" font-weight="600" fill="#145c39">Better &amp; Cheaper</text>
+    <text x="1094" y="178" text-anchor="end" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="11.5" font-weight="600" fill="#57606a">Better at Higher Cost</text>
+    <text x="260.57142857142856" y="494" text-anchor="end" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="11.5" font-weight="600" fill="#57606a">Worse &amp; Cheaper</text>
+    <text x="1094" y="494" text-anchor="end" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="11.5" font-weight="600" fill="#9e2329">Worse at Higher Cost</text>
+  
+    <circle cx="430.9" cy="213.9" r="8" fill="#0d6166" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/><polygon points="614.5,204.9 623.5,213.9 614.5,222.9 605.5,213.9" fill="#0d6166" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.8"/><circle cx="476.6" cy="248.9" r="8" fill="#4a5568" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/><polygon points="652.6,274.8 661.6,283.8 652.6,292.8 643.6,283.8" fill="#4a5568" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.8"/><circle cx="545.3" cy="283.8" r="8" fill="#6b4c1e" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/><polygon points="759.0,344.7 768.0,353.7 759.0,362.7 750.0,353.7" fill="#6b4c1e" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.8"/><circle cx="625.5" cy="353.7" r="8" fill="#2f5597" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/><polygon points="832.2,414.6 841.2,423.6 832.2,432.6 823.2,423.6" fill="#2f5597" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.8"/><circle cx="711.3" cy="423.6" r="8" fill="#9e2329" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/><polygon points="947.4,449.6 956.4,458.6 947.4,467.6 938.4,458.6" fill="#9e2329" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.8"/>
+    <text x="619" y="548" text-anchor="middle" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="12" font-weight="600" fill="#3d4752">Cost Multiplier vs. Single-Agent Baseline (1.0&#xD7; = parity)</text>
+    <text transform="translate(74, 331) rotate(-90)" text-anchor="middle" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="12" font-weight="600" fill="#3d4752">Pass-Rate Delta (pp)</text>
+
+    <line x1="72" y1="542" x2="1128" y2="542" stroke="#e1e6ec" stroke-width="1"/>
+    
+    <rect x="84" y="558" width="11" height="11" rx="2" fill="#0d6166"/>
+    <text x="101" y="568" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#3d4752">disjoint</text>
+  
+    <rect x="249" y="558" width="11" height="11" rx="2" fill="#4a5568"/>
+    <text x="266" y="568" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#3d4752">read-heavy-audit</text>
+  
+    <rect x="414" y="558" width="11" height="11" rx="2" fill="#6b4c1e"/>
+    <text x="431" y="568" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#3d4752">refactor</text>
+  
+    <rect x="579" y="558" width="11" height="11" rx="2" fill="#2f5597"/>
+    <text x="596" y="568" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#3d4752">shared-interface</text>
+  
+    <rect x="744" y="558" width="11" height="11" rx="2" fill="#9e2329"/>
+    <text x="761" y="568" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#3d4752">hotspot</text>
+  
+    
+    <circle cx="926" cy="563" r="5.5" fill="#3d4752"/>
+    <text x="937" y="568" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#3d4752">multi-2</text>
+    <polygon points="1020,557 1026,563 1020,569 1014,563" fill="#3d4752"/>
+    <text x="1032" y="568" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" fill="#3d4752">multi-3</text>
+  
+
+    
+    <rect x="0" y="631" width="1200" height="44" fill="#fdf6e4"/>
+    <line x1="0" y1="631" x2="1200" y2="631" stroke="#c9922b" stroke-width="1.5"/>
+    <text x="48" y="658" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="13" font-weight="600" fill="#7a4500">SIMULATED DEMO DATA &#x2014; NOT EMPIRICAL MEASUREMENTS</text>
+    <text x="1152" y="658" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#7a4500">seed 20261219 · N = 15 tasks (underpowered) · vitronium/swarmbench</text>
+  
+  </svg>

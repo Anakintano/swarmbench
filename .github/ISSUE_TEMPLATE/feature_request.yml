@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest an improvement to swarmbench methodology, CLI, exporters, or UI.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What evaluation or engineering problem does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the minimal design or API surface you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: anti_goals
+    attributes:
+      label: Scope Check
+      description: Does this stay within v0.1 offline/local-first scope (no SaaS DB, no proprietary orchestrator, no LLM-as-a-judge primary grader)?
+    validations:
+      required: false

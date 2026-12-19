@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vitronium.github.io/swarmbench/schemas/pricing.schema.json",
+  "title": "swarmbench PricingTable",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "asOf": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "currency": {
+      "type": "string",
+      "const": "USD"
+    },
+    "models": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "inputPer1MTokensUsd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "cacheReadPer1MTokensUsd": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cacheCreationPer1MTokensUsd": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outputPer1MTokensUsd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "reasoningPer1MTokensUsd": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "provider",
+          "inputPer1MTokensUsd",
+          "cacheReadPer1MTokensUsd",
+          "cacheCreationPer1MTokensUsd",
+          "outputPer1MTokensUsd",
+          "reasoningPer1MTokensUsd"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "asOf",
+    "source",
+    "sha256",
+    "currency",
+    "models"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,62 @@
+# Template task specification. Replace `repoPath` and `baseCommit` with your target repository.
+# Schema: Draft 2020-12 (TaskSpecSchema v1.0.0), parsed strictly as YAML 1.2 core schema.
+schemaVersion: "1.0.0"
+id: "audit-permissions"
+title: "Audit tenant authorization guards across API endpoints"
+repoId: "team-rbac-service"
+repoPath: "./repos/team-rbac-service"
+baseCommit: "0000000000000000000000000000000000000000"
+coupling: "read-heavy-audit"
+difficulty: "medium"
+language: "python"
+prompt: |
+  Audit all route handlers under `app/routes/` for missing tenant-scope authorization decorators
+  (`@require_tenant_scope`). Produce a deterministic JSON report sorted by route path at
+  `reports/permissions_audit.json` containing an array of objects with keys `file`, `handler`,
+  `route`, `has_tenant_guard` (boolean), and `required_role` (string or `null`).
+  Do not modify existing route behavior unless explicitly flagged as unguarded in
+  `tests/test_permissions_audit.py`; add focused unit tests confirming the report matches the
+  route inventory and that unguarded routes are accurately listed.
+# Optional hints used ONLY when fairnessMode is "oracle-decomposition".
+# Each subtask writes its slice file; the merge step combines both slices sorted by `route` into
+# `reports/permissions_audit.json` before running the final verifier.
+subtasks:
+  - id: "audit-admin-billing"
+    title: "Audit admin and billing route modules"
+    prompt: |
+      Inspect `app/routes/admin.py` and `app/routes/billing.py`, record decorator coverage
+      entries (sorted by route path) in `reports/admin_billing_audit.json`, and merge those
+      entries into `reports/permissions_audit.json` (sorted by `route`) when integrating slices.
+    targetPaths:
+      - "reports/admin_billing_audit.json"
+      - "reports/permissions_audit.json"
+    branchCheck:
+      command: "pytest"
+      args: ["-q", "tests/test_admin_billing_routes.py"]
+      timeoutSec: 120
+      envAllowlist: []
+      expectedExitCode: 0
+  - id: "audit-workspace-members"
+    title: "Audit workspace and member route modules"
+    prompt: |
+      Inspect `app/routes/workspaces.py` and `app/routes/members.py`, record decorator coverage
+      entries (sorted by route path) in `reports/workspace_members_audit.json`, and merge those
+      entries into `reports/permissions_audit.json` (sorted by `route`) when integrating slices.
+    targetPaths:
+      - "reports/workspace_members_audit.json"
+      - "reports/permissions_audit.json"
+    branchCheck:
+      command: "pytest"
+      args: ["-q", "tests/test_workspace_members_routes.py"]
+      timeoutSec: 120
+      envAllowlist: []
+      expectedExitCode: 0
+verifier:
+  command: "pytest"
+  args: ["-q", "tests/test_permissions_audit.py"]
+  timeoutSec: 180
+  envAllowlist: []
+  expectedExitCode: 0
+metadata:
+  expectedTouchFiles: 2
+  description: "Template task. Replace repoPath and baseCommit with your target repository."

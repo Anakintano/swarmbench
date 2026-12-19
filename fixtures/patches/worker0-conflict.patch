@@ -1,0 +1,10 @@
+diff --git a/src/router.js b/src/router.js
+--- a/src/router.js
++++ b/src/router.js
+@@ -1,5 +1,5 @@
+ export function createRouterConfig() {
+   return {
+-    maxRequests: 30,
++    maxRequests: 60,
+   };
+ }

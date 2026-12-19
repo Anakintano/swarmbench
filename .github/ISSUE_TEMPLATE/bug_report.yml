@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a bug in swarmbench core, CLI, web report, stats, or git engine.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Clear description of what happened vs what you expected.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Exact command, input fixture/task, and output (redact any secrets).
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Environment
+      description: Node.js version, Git version, OS (e.g., Windows 11 / Ubuntu 24.04 / macOS), and swarmbench version.
+      placeholder: "Node v24.x, Git 2.4x, Ubuntu 24.04, swarmbench 0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - "@swarmbench/core (stats / pricing / report / schema)"
+        - "@swarmbench/core (git / worktree / adapters / security)"
+        - "@swarmbench/cli"
+        - "@swarmbench/web"
+        - "CI / GitHub Actions"
+        - "Documentation"
+    validations:
+      required: true

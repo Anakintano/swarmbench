@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+    <rect width="1200" height="675" fill="#f6f8fa"/>
+    <rect x="0" y="0" width="1200" height="5" fill="#111418"/>
+
+    
+    <g transform="translate(48,34)">
+      <rect x="0" y="0" width="8.64" height="8.64" fill="none" stroke="#111418" stroke-width="2"/>
+      <rect x="12" y="0" width="8.64" height="8.64" fill="none" stroke="#111418" stroke-width="2"/>
+      <rect x="0" y="12" width="8.64" height="8.64" fill="none" stroke="#111418" stroke-width="2"/>
+      <rect x="12" y="12" width="8.64" height="8.64" fill="#0d6166" stroke="#0d6166" stroke-width="2"/>
+    </g>
+  
+    <text x="82" y="52" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="15" font-weight="600" fill="#111418">swarmbench</text>
+    <text x="1152" y="52" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#57606a">Pass Rate by Coupling Slice · Wilson 95% CI whiskers</text>
+
+    <text x="48" y="96" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="30" font-weight="600" fill="#111418" letter-spacing="-0.02em">Aggregate averages hide which tasks benefit from multiple agents</text>
+
+    <rect x="48" y="122" width="1104" height="472" rx="4" fill="#ffffff" stroke="#c8d1da" stroke-width="1.2"/>
+    <text x="72" y="156" font-family='"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif' font-size="12" font-weight="600" fill="#57606a">COUPLING SLICE</text>
+    <text x="907" y="156" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" font-weight="600" fill="#334155">1-AG</text>
+    <text x="965" y="156" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" font-weight="600" fill="#0d6166">2-AG</text>
+    <text x="1023" y="156" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" font-weight="600" fill="#8a3f12">3-AG</text>
+    <text x="1128" y="156" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="11.5" font-weight="600" fill="#57606a">Δ (2−1)</text>
+    <line x1="48" y1="168" x2="1152" y2="168" stroke="#e1e6ec" stroke-width="1"/>
+
+    
+    <line x1="282" y1="178" x2="282" y2="534" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+    <text x="282" y="556" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" fill="#57606a">0%</text>
+  
+    <line x1="431.25" y1="178" x2="431.25" y2="534" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="431.25" y="556" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" fill="#57606a">25%</text>
+  
+    <line x1="580.5" y1="178" x2="580.5" y2="534" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="580.5" y="556" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" fill="#57606a">50%</text>
+  
+    <line x1="729.75" y1="178" x2="729.75" y2="534" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="729.75" y="556" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" fill="#57606a">75%</text>
+  
+    <line x1="879" y1="178" x2="879" y2="534" stroke="#e1e6ec" stroke-width="1" stroke-dasharray="none"/>
+    <text x="879" y="556" text-anchor="middle" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" fill="#57606a">100%</text>
+  
+    
+      <rect x="72" y="206" width="10" height="10" rx="1" fill="#0d6166"/>
+      <text x="92" y="216" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="14" font-weight="500" fill="#111418">disjoint</text>
+      <!-- Wilson 95% CI whiskers -->
+      <line x1="493.4586749414966" y1="201" x2="807.0114604230141" y2="201" stroke="#334155" stroke-width="1.5" opacity="0.45"/>
+      <line x1="619.3051757707362" y1="212" x2="867.1251400797887" y2="212" stroke="#0d6166" stroke-width="1.5" opacity="0.45"/>
+      <line x1="619.3051757707362" y1="223" x2="867.1251400797887" y2="223" stroke="#8a3f12" stroke-width="1.5" opacity="0.45"/>
+      <!-- Points -->
+      <circle cx="680" cy="201" r="5.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="812.6666666666666" cy="212" r="6" fill="#0d6166" stroke="#ffffff" stroke-width="1.5"/>
+      <polygon points="812.6666666666666,216 819.1666666666666,223 812.6666666666666,230 806.1666666666666,223" fill="#8a3f12" stroke="#ffffff" stroke-width="1.2"/>
+      <!-- Right-aligned stats -->
+      <text x="907" y="216" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#334155">6/9</text>
+      <text x="965" y="216" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#0d6166">8/9</text>
+      <text x="1023" y="216" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#8a3f12">8/9</text>
+      <text x="1128" y="216" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" font-weight="600" fill="#145c39">+22.2 pp</text>
+    
+      <rect x="72" y="262" width="10" height="10" rx="1" fill="#4a5568"/>
+      <text x="92" y="272" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="14" font-weight="500" fill="#111418">read-heavy-audit</text>
+      <!-- Wilson 95% CI whiskers -->
+      <line x1="493.4586749414966" y1="257" x2="807.0114604230141" y2="257" stroke="#334155" stroke-width="1.5" opacity="0.45"/>
+      <line x1="552.1956145568723" y1="268" x2="841.2546110506455" y2="268" stroke="#0d6166" stroke-width="1.5" opacity="0.45"/>
+      <line x1="493.4586749414966" y1="279" x2="807.0114604230141" y2="279" stroke="#8a3f12" stroke-width="1.5" opacity="0.45"/>
+      <!-- Points -->
+      <circle cx="680" cy="257" r="5.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="746.3333333333333" cy="268" r="6" fill="#0d6166" stroke="#ffffff" stroke-width="1.5"/>
+      <polygon points="680,272 686.5,279 680,286 673.5,279" fill="#8a3f12" stroke="#ffffff" stroke-width="1.2"/>
+      <!-- Right-aligned stats -->
+      <text x="907" y="272" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#334155">6/9</text>
+      <text x="965" y="272" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#0d6166">7/9</text>
+      <text x="1023" y="272" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#8a3f12">6/9</text>
+      <text x="1128" y="272" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" font-weight="600" fill="#145c39">+11.1 pp</text>
+    
+      <rect x="72" y="318" width="10" height="10" rx="1" fill="#6b4c1e"/>
+      <text x="92" y="328" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="14" font-weight="500" fill="#111418">refactor</text>
+      <!-- Wilson 95% CI whiskers -->
+      <line x1="493.4586749414966" y1="313" x2="807.0114604230141" y2="313" stroke="#334155" stroke-width="1.5" opacity="0.45"/>
+      <line x1="493.4586749414966" y1="324" x2="807.0114604230141" y2="324" stroke="#0d6166" stroke-width="1.5" opacity="0.45"/>
+      <line x1="394.70077709530574" y1="335" x2="719.8091777831908" y2="335" stroke="#8a3f12" stroke-width="1.5" opacity="0.45"/>
+      <!-- Points -->
+      <circle cx="680" cy="313" r="5.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="680" cy="324" r="6" fill="#0d6166" stroke="#ffffff" stroke-width="1.5"/>
+      <polygon points="547.3333333333333,328 553.8333333333333,335 547.3333333333333,342 540.8333333333333,335" fill="#8a3f12" stroke="#ffffff" stroke-width="1.2"/>
+      <!-- Right-aligned stats -->
+      <text x="907" y="328" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#334155">6/9</text>
+      <text x="965" y="328" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#0d6166">6/9</text>
+      <text x="1023" y="328" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#8a3f12">4/9</text>
+      <text x="1128" y="328" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" font-weight="600" fill="#57606a">0.0 pp</text>
+    
+      <rect x="72" y="374" width="10" height="10" rx="1" fill="#2f5597"/>
+      <text x="92" y="384" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="14" font-weight="500" fill="#111418">shared-interface</text>
+      <!-- Wilson 95% CI whiskers -->
+      <line x1="552.1956145568723" y1="369" x2="841.2546110506455" y2="369" stroke="#334155" stroke-width="1.5" opacity="0.45"/>
+      <line x1="441.19082221680935" y1="380" x2="766.2992229046943" y2="380" stroke="#0d6166" stroke-width="1.5" opacity="0.45"/>
+      <line x1="353.98853957698583" y1="391" x2="667.5413250585034" y2="391" stroke="#8a3f12" stroke-width="1.5" opacity="0.45"/>
+      <!-- Points -->
+      <circle cx="746.3333333333333" cy="369" r="5.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="613.6666666666667" cy="380" r="6" fill="#0d6166" stroke="#ffffff" stroke-width="1.5"/>
+      <polygon points="481,384 487.5,391 481,398 474.5,391" fill="#8a3f12" stroke="#ffffff" stroke-width="1.2"/>
+      <!-- Right-aligned stats -->
+      <text x="907" y="384" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#334155">7/9</text>
+      <text x="965" y="384" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#0d6166">5/9</text>
+      <text x="1023" y="384" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#8a3f12">3/9</text>
+      <text x="1128" y="384" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" font-weight="600" fill="#9e2329">−22.2 pp</text>
+    
+      <rect x="72" y="430" width="10" height="10" rx="1" fill="#9e2329"/>
+      <text x="92" y="440" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="14" font-weight="500" fill="#111418">hotspot</text>
+      <!-- Wilson 95% CI whiskers -->
+      <line x1="552.1956145568723" y1="425" x2="841.2546110506455" y2="425" stroke="#334155" stroke-width="1.5" opacity="0.45"/>
+      <line x1="353.98853957698583" y1="436" x2="667.5413250585034" y2="436" stroke="#0d6166" stroke-width="1.5" opacity="0.45"/>
+      <line x1="319.7453889493545" y1="447" x2="608.8043854431277" y2="447" stroke="#8a3f12" stroke-width="1.5" opacity="0.45"/>
+      <!-- Points -->
+      <circle cx="746.3333333333333" cy="425" r="5.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="481" cy="436" r="6" fill="#0d6166" stroke="#ffffff" stroke-width="1.5"/>
+      <polygon points="414.66666666666663,440 421.16666666666663,447 414.66666666666663,454 408.16666666666663,447" fill="#8a3f12" stroke="#ffffff" stroke-width="1.2"/>
+      <!-- Right-aligned stats -->
+      <text x="907" y="440" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#334155">7/9</text>
+      <text x="965" y="440" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#0d6166">3/9</text>
+      <text x="1023" y="440" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#8a3f12">2/9</text>
+      <text x="1128" y="440" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" font-weight="600" fill="#9e2329">−44.4 pp</text>
+    <line x1="72" y1="474" x2="1128" y2="474" stroke="#8c97a4" stroke-width="1.2"/>
+      <rect x="72" y="500" width="10" height="10" rx="1" fill="#111418"/>
+      <text x="92" y="510" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="14" font-weight="700" fill="#111418">Overall (all 15 tasks)</text>
+      <!-- Wilson 95% CI whiskers -->
+      <line x1="620.0898127686735" y1="495" x2="773.1514075773898" y2="495" stroke="#334155" stroke-width="1.5" opacity="0.45"/>
+      <line x1="579.51981075237" y1="506" x2="740.3820768528312" y2="506" stroke="#0d6166" stroke-width="1.5" opacity="0.45"/>
+      <line x1="502.9166539281616" y1="517" x2="670.3065681953153" y2="517" stroke="#8a3f12" stroke-width="1.5" opacity="0.45"/>
+      <!-- Points -->
+      <circle cx="706.5333333333333" cy="495" r="5.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="666.7333333333333" cy="506" r="6" fill="#0d6166" stroke="#ffffff" stroke-width="1.5"/>
+      <polygon points="587.1333333333333,510 593.6333333333333,517 587.1333333333333,524 580.6333333333333,517" fill="#8a3f12" stroke="#ffffff" stroke-width="1.2"/>
+      <!-- Right-aligned stats -->
+      <text x="907" y="510" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#334155">32/45</text>
+      <text x="965" y="510" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#0d6166">29/45</text>
+      <text x="1023" y="510" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#8a3f12">23/45</text>
+      <text x="1128" y="510" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" font-weight="600" fill="#9e2329">−6.7 pp</text>
+    
+
+    <!-- Legend -->
+    <circle cx="80" cy="577" r="5" fill="#334155"/>
+    <text x="92" y="581" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" fill="#3d4752">single-agent (32/45 overall · 71.1%)</text>
+    <circle cx="408" cy="577" r="5" fill="#0d6166"/>
+    <text x="420" y="581" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" fill="#3d4752">multi-agent-2 (29/45 · 64.4%)</text>
+    <polygon points="696,571 702,577 696,583 690,577" fill="#8a3f12"/>
+    <text x="708" y="581" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12" fill="#3d4752">multi-agent-3 (23/45 · 51.1%)</text>
+
+    
+    <rect x="0" y="631" width="1200" height="44" fill="#fdf6e4"/>
+    <line x1="0" y1="631" x2="1200" y2="631" stroke="#c9922b" stroke-width="1.5"/>
+    <text x="48" y="658" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="13" font-weight="600" fill="#7a4500">SIMULATED DEMO DATA &#x2014; NOT EMPIRICAL MEASUREMENTS</text>
+    <text x="1152" y="658" text-anchor="end" font-family='"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace' font-size="12.5" fill="#7a4500">seed 20261219 · N = 15 tasks (underpowered) · vitronium/swarmbench</text>
+  
+  </svg>

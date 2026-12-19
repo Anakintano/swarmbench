@@ -1,0 +1,62 @@
+# Template task specification. Replace `repoPath` and `baseCommit` with your target repository.
+# Schema: Draft 2020-12 (TaskSpecSchema v1.0.0), parsed strictly as YAML 1.2 core schema.
+schemaVersion: "1.0.0"
+id: "refactor-config"
+title: "Migrate flat runtime config fields to nested schema"
+repoId: "cli-config-loader"
+repoPath: "./repos/cli-config-loader"
+baseCommit: "0000000000000000000000000000000000000000"
+coupling: "refactor"
+difficulty: "hard"
+language: "typescript"
+prompt: |
+  Refactor `AppConfig` from flat fields (`timeout`, `retries`, `logDir`) to nested sections:
+  - `network: { timeoutMs: number; maxRetries: number }`
+  - `logging: { directory: string }`
+  Update `src/config/schema.ts`, `src/config/load.ts`, and every consumer in `src/http-client.ts`,
+  `src/logger.ts`, and `src/cli.ts`. Remove the deprecated flat fields from `AppConfig` so strict
+  TypeScript compilation rejects stale accesses. Provide a clear migration error if a user config
+  file contains the removed flat keys. Update existing unit tests to match the nested shape.
+# Optional hints used ONLY when fairnessMode is "oracle-decomposition".
+subtasks:
+  - id: "config-definition"
+    title: "Update AppConfig schema, defaults, and loader validation"
+    prompt: |
+      Migrate `AppConfig` in `src/config/schema.ts` and `src/config/load.ts` to `network.timeoutMs`,
+      `network.maxRetries`, and `logging.directory`, rejecting legacy flat keys with a clear error.
+    targetPaths:
+      - "src/config/schema.ts"
+      - "src/config/load.ts"
+      - "tests/config-load.test.ts"
+    branchCheck:
+      command: "npm"
+      args: ["test", "--", "--run", "tests/config-load.test.ts"]
+      timeoutSec: 120
+      envAllowlist: []
+      expectedExitCode: 0
+  - id: "config-consumers"
+    title: "Update HTTP client, logger, and CLI call sites"
+    prompt: |
+      Update `src/http-client.ts`, `src/logger.ts`, `src/cli.ts`, and their tests to read
+      `config.network.timeoutMs`, `config.network.maxRetries`, and `config.logging.directory`.
+    targetPaths:
+      - "src/http-client.ts"
+      - "src/logger.ts"
+      - "src/cli.ts"
+      - "tests/http-client.test.ts"
+      - "tests/logger.test.ts"
+    branchCheck:
+      command: "npm"
+      args: ["test", "--", "--run", "tests/http-client.test.ts", "tests/logger.test.ts"]
+      timeoutSec: 120
+      envAllowlist: []
+      expectedExitCode: 0
+verifier:
+  command: "npm"
+  args: ["run", "verify"]
+  timeoutSec: 300
+  envAllowlist: []
+  expectedExitCode: 0
+metadata:
+  expectedTouchFiles: 8
+  description: "Template task. Replace repoPath and baseCommit with your target repository."

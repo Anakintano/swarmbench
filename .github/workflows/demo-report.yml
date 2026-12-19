@@ -1,0 +1,90 @@
+name: Demo Report
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions: {}
+
+concurrency:
+  group: demo-report-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  demo-report:
+    name: Generate Synthetic Demo Report & Exports
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build core and CLI
+        run: npm run build -w @swarmbench/core && npm run build -w @swarmbench/cli
+
+      - name: Emit synthetic demo dataset
+        run: |
+          mkdir -p .swarmbench/demo-out/reports .swarmbench/demo-out/exports
+          node packages/cli/dist/index.js demo-data --out .swarmbench/demo-out/synthetic-suite.json
+
+      - name: Generate HTML and Markdown reports
+        run: |
+          node packages/cli/dist/index.js report .swarmbench/demo-out/synthetic-suite.json \
+            --out .swarmbench/demo-out/reports \
+            --format all \
+            --include-synthetic
+
+      - name: Generate JUnit, SWE-bench, and OTel exports
+        run: |
+          node packages/cli/dist/index.js export .swarmbench/demo-out/synthetic-suite.json \
+            --format junit \
+            --out .swarmbench/demo-out/exports/junit.xml
+          node packages/cli/dist/index.js export .swarmbench/demo-out/synthetic-suite.json \
+            --format swebench \
+            --out .swarmbench/demo-out/exports/predictions.jsonl
+          node packages/cli/dist/index.js export .swarmbench/demo-out/synthetic-suite.json \
+            --format otel \
+            --out .swarmbench/demo-out/exports/otel.jsonl
+
+      - name: Write bounded summary to GITHUB_STEP_SUMMARY
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const p = ".swarmbench/demo-out/reports/report.md";
+            const maxBytes = 950 * 1024;
+            let buf = fs.readFileSync(p);
+            if (buf.byteLength > maxBytes) {
+              const notice = "\n\n> Truncated to stay under the 1 MiB step summary limit.\n";
+              buf = Buffer.concat([buf.subarray(0, maxBytes - Buffer.byteLength(notice)), Buffer.from(notice)]);
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, buf);
+          '
+
+      - name: Upload synthetic report HTML
+        uses: actions/upload-artifact@v7
+        with:
+          name: demo-report-html
+          path: .swarmbench/demo-out/reports/report.html
+          archive: false
+          retention-days: 14
+
+      - name: Upload synthetic report bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: demo-report-bundle
+          path: .swarmbench/demo-out/
+          retention-days: 14

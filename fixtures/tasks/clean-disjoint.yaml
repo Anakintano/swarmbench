@@ -1,0 +1,22 @@
+# Offline fixture task: clean disjoint merge scenario.
+# Replace `baseCommit` after initializing a git repo from `fixtures/base-repo`.
+schemaVersion: "1.0.0"
+id: "fixture-clean-disjoint"
+title: "Add formatBytes and clamp helpers in disjoint files"
+repoId: "fixture-repo"
+repoPath: "./repo"
+baseCommit: "0000000000000000000000000000000000000000"
+coupling: "disjoint"
+difficulty: "easy"
+language: "javascript"
+prompt: |
+  Add `formatBytes(bytes)` to `src/format.js` and `clamp(value, min, max)` to `src/math.js`.
+verifier:
+  command: "node"
+  args: ["verify.mjs", "disjoint"]
+  timeoutSec: 30
+  envAllowlist: []
+  expectedExitCode: 0
+metadata:
+  expectedTouchFiles: 2
+  description: "Offline fixture demonstrating a clean multi-agent parallel worktree merge."

@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Local benchmark runs and temporary worktrees
+.swarmbench/
+.worktrees/
+sb-worktrees/
+
+# Coverage and test artifacts
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+
+# Editor directories
+.vscode/
+.idea/

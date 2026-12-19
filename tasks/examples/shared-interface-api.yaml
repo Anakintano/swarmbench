@@ -1,0 +1,62 @@
+# Template task specification. Replace `repoPath` and `baseCommit` with your target repository.
+# Schema: Draft 2020-12 (TaskSpecSchema v1.0.0), parsed strictly as YAML 1.2 core schema.
+schemaVersion: "1.0.0"
+id: "shared-interface-api"
+title: "Add cursor pagination metadata to shared ListResponse contract"
+repoId: "billing-ledger-api"
+repoPath: "./repos/billing-ledger-api"
+baseCommit: "0000000000000000000000000000000000000000"
+coupling: "shared-interface"
+difficulty: "medium"
+language: "typescript"
+prompt: |
+  Extend the paginated listing contract across the shared types, server handler, and client SDK:
+  1. Update `ListResponse<T>` in `src/types/pagination.ts` to include required `nextCursor: string | null`
+     and `totalEstimate: number` fields.
+  2. Update `listItemsHandler` in `src/server/list-items.ts` to return `nextCursor` (or `null` on the
+     final page) and `totalEstimate` matching the filtered item count.
+  3. Update `fetchAllItems` in `src/client/items-client.ts` to follow `nextCursor` until `null`
+     while guarding against duplicate cursors.
+  4. Update server and client tests so type checking and all tests pass without using `any`.
+# Optional hints used ONLY when fairnessMode is "oracle-decomposition".
+subtasks:
+  - id: "server-pagination"
+    title: "Update shared type and server list handler"
+    prompt: |
+      Extend `ListResponse<T>` in `src/types/pagination.ts` with `nextCursor: string | null` and
+      `totalEstimate: number`, update `listItemsHandler` in `src/server/list-items.ts`, and update
+      `tests/server-list-items.test.ts`.
+    targetPaths:
+      - "src/types/pagination.ts"
+      - "src/server/list-items.ts"
+      - "tests/server-list-items.test.ts"
+    branchCheck:
+      command: "npm"
+      args: ["test", "--", "--run", "tests/server-list-items.test.ts"]
+      timeoutSec: 120
+      envAllowlist: []
+      expectedExitCode: 0
+  - id: "client-pagination"
+    title: "Update client SDK cursor loop and tests"
+    prompt: |
+      Update `fetchAllItems` in `src/client/items-client.ts` to consume the paginated response
+      contract (`nextCursor` and `totalEstimate`), stop on `null` or repeated cursors, and update
+      `tests/items-client.test.ts`.
+    targetPaths:
+      - "src/client/items-client.ts"
+      - "tests/items-client.test.ts"
+    branchCheck:
+      command: "npm"
+      args: ["test", "--", "--run", "tests/items-client.test.ts"]
+      timeoutSec: 120
+      envAllowlist: []
+      expectedExitCode: 0
+verifier:
+  command: "npm"
+  args: ["run", "verify"]
+  timeoutSec: 240
+  envAllowlist: []
+  expectedExitCode: 0
+metadata:
+  expectedTouchFiles: 5
+  description: "Template task. Replace repoPath and baseCommit with your target repository."

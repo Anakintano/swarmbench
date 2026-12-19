@@ -1,0 +1,23 @@
+# Offline fixture task: semantic conflict scenario (clean git merge, failed verifier).
+# Replace `baseCommit` after initializing a git repo from `fixtures/base-repo`.
+schemaVersion: "1.0.0"
+id: "fixture-semantic-conflict"
+title: "Refactor listItems return shape and summarizeItems consumer"
+repoId: "fixture-repo"
+repoPath: "./repo"
+baseCommit: "0000000000000000000000000000000000000000"
+coupling: "shared-interface"
+difficulty: "medium"
+language: "javascript"
+prompt: |
+  Update `listItems` in `src/api.js` and `summarizeItems` in `src/client.js` so `summarizeItems`
+  returns `{ count, items }` with consistent pagination metadata.
+verifier:
+  command: "node"
+  args: ["verify.mjs", "semantic"]
+  timeoutSec: 30
+  envAllowlist: []
+  expectedExitCode: 0
+metadata:
+  expectedTouchFiles: 2
+  description: "Offline fixture demonstrating a semantic conflict after a clean git merge."
